@@ -35,5 +35,15 @@ jobs:
           cd lean
           lean --version
           lean -DwarningAsError=true -o CongruenceRigidity.olean CongruenceRigidity.lean
-          LEAN_PATH=. lean -DwarningAsError=true AuditAxioms.lean
-          ! grep -En '\b(sorry|admit|axiom|native_decide)\b' CongruenceRigidity.lean
+          LEAN_PATH=. lean -DwarningAsError=true AuditAxioms.lean > audit.out
+          cat audit.out
+          ! grep -E 'sorryAx|Lean\.ofReduceBool|Lean\.trustCompiler' audit.out
+          python -c "
+          import re, pathlib
+          src = pathlib.Path('CongruenceRigidity.lean').read_text(encoding='utf-8')
+          src = re.sub(r'/-.*?-/', '', src, flags=re.S)
+          src = re.sub(r'--.*', '', src)
+          m = re.findall(r'\b(sorry|admit|axiom|native_decide)\b', src)
+          assert not m, f'Forbidden Lean tokens in code: {m}'
+          print('Lean code hygiene check PASSED (0 forbidden tokens).')
+          "
