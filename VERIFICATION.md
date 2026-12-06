@@ -1,7 +1,7 @@
 # Verification Report — `ARR-2026-7S1XA3PZEB9QM8FQ` (v2)
 
 - **Archival Record:** https://airr.science/papers/ARR-2026-7S1XA3PZEB9QM8FQ/
-- **Public Repository:** https://github.com/lluiseriksson/congruence-rigidity-fusion-bound-v2 (`v1.0.0`)
+- **Public Repository:** https://github.com/lluiseriksson/congruence-rigidity-fusion-bound-v2 (`v1.0.1`)
 - **Author:** Lluis Eriksson (Independent Researcher, Östersund, Sweden — `editor@airr.science`)
 
 ## 1. Standalone Lean 4.36.0 Formalization
