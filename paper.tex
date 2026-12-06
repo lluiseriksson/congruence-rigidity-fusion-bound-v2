@@ -1,0 +1,758 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[left=1.1in,right=1.0in,top=1.0in,bottom=1.0in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+\title{\textbf{Congruence Rigidity and the Fusion Bound:\\
+Exact Orbit Suprema, Attainment Classification, and\\
+Mixed-Regime Gaps for Positive Transfer Kernels}}
+
+\author{Lluis Eriksson\\[3pt]
+\small Independent Researcher, \"Ostersund, Sweden\\
+\small \texttt{editor@airr.science}}
+
+\date{6 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A positive site weight acts on a symmetric transfer kernel $M \in \R_{>0}^{n\times n}$ ($n \ge 2$) by positive-diagonal congruence $M \mapsto D M D$ ($D = \diag(d_1,\dots,d_n)$ with $d_i > 0$), rather than by similarity. While similarity preserves the entire spectrum, congruence preserves quadratic-form definiteness (Sylvester's law of inertia) and Hilbert's projective diameter $\Delta(M)$, yet moves the subdominant spectral ratio $r(T) := \max\{|\lambda| : \lambda \in \sigma(T),\,\lambda \neq \rho(T)\}/\rho(T)$ across its orbit. We give a self-contained, unified analysis of both the rigid and fragile spectral data of positive-diagonal congruence orbits, resolving the attainment, generality, and physical-asymptotic questions left open by earlier treatments:
+\begin{enumerate}[nosep,leftmargin=1.6em]
+  \item \textbf{Self-contained Hopf--Dobrushin--Birkhoff bound:} Via Perron similarity to a row-stochastic matrix $P$ and the elementary identity $(1-S)^2 - \phi(1+S)^2 \ge (1-\phi)t^2$, we prove $r(T) \le \tau_1(P) \le (1-\sqrt{\phi(T)})/(1+\sqrt{\phi(T)}) = \tanh(\Delta(T)/4)$ directly without logarithms or black-box cone-contraction imports.
+  \item \textbf{Exact orbit suprema in both pure regimes:} Writing $\widetilde{M}_{ij} := M_{ij}/\sqrt{M_{ii}M_{jj}}$, we prove without spectral-continuity limits that $\sup_{D>0} r(DMD) = (1-\mu)/(1+\mu)$ whenever $\widetilde{M}_{ij} \le 1$ for all $i,j$ with $\mu := \min_{i\ne j}\widetilde{M}_{ij} \in (0,1]$ (covering every positive semidefinite entrywise-positive kernel), and $\sup_{D>0} r(DMD) = (\alpha_{\max}-1)/(\alpha_{\max}+1)$ whenever $\widetilde{M}_{ij} \ge 1$ for all $i,j$ with $\alpha_{\max} := \max_{i\ne j}\widetilde{M}_{ij} \ge 1$ (an indefinite anti-correlated regime).
+  \item \textbf{Mixed-regime strict gap and failure of pair optimality:} Once $\widetilde{M}_{ij}$ crosses $1$, both pair optimality and Birkhoff saturation can fail simultaneously. For $M_{\mathrm{mix}} = \begin{psmallmatrix}1 & 2 & 1/2\\ 2 & 1 & 2\\ 1/2 & 2 & 1\end{psmallmatrix}$, we prove via an exact rank-$2$ plus rank-$1$ positive-semidefinite decomposition and Weyl monotonicity that $\max_{p\ne q} r((M_{\mathrm{mix}})_{\{p,q\}}) = 1/3 < \sup_{D>0} r(DM_{\mathrm{mix}}D) = (4-\sqrt{3})/(4+\sqrt{3}) < (2\sqrt{2}-1)/(2\sqrt{2}+1) = \tanh(\Delta(M_{\mathrm{mix}})/4)$, with the supremum attained in the interior at $D = \diag(\sqrt{2/3},1,\sqrt{2/3})$.
+  \item \textbf{Exact attainment classification:} In either pure regime with extremal off-diagonal $\kappa \neq 1$, $r(DMD) = |1-\kappa|/(1+\kappa)$ is attained at $D>0$ if and only if $\widetilde{M}$ is a rank-$2$ two-block $(1,\kappa)$-matrix on a bipartition $A \sqcup B$ and $D$ is block-balanced ($\sum_{i\in A} d_i^2 M_{ii} = \sum_{j\in B} d_j^2 M_{jj}$). Consequently, every kernel of rank at least $3$---including the $L$-site Ising kernel $K_\beta^{(L)}$ for $L \ge 2$ and $\beta > 0$---sits strictly below its orbit supremum at every $D>0$.
+  \item \textbf{Ising fusion obstruction and exact domain-wall asymptotics:} For $K_\beta^{(L)}$ ($\beta > 0$), concentrating on the antipodal pair yields $\sup_{D>0} r(DK_\beta^{(L)}D) = \tanh(\beta L) \to 1$, proving that no $L$-uniform spectral-gap bound can be derived from congruence-invariant data alone. Under physical nearest-neighbour ferromagnetic weights $w_\gamma$, we prove via $\Z_2$-sector Schur complements the exact deficit law $\tanh(\beta L) - r(D_\gamma K_\beta^{(L)} D_\gamma) = C_{\mathrm{bc}}(\beta,L)\,e^{-2 m_{\mathrm{bc}}\gamma} + O(e^{-4m_{\mathrm{bc}}\gamma})$ with $m_{\mathrm{open}} = 1$ (single domain wall), $m_{\mathrm{per}} = 2$ (two domain walls, $L\ge 3$), and an explicit strictly positive factored constant $C_{\mathrm{bc}}(\beta,L)$.
+\end{enumerate}
+All core algebraic, finite-sum, and unconditional Hopf--Dobrushin spectral theorems are machine-checked over arbitrary linearly ordered fields in standalone zero-Mathlib Lean~4.36.0 (zero \texttt{sorry}, zero custom axioms), paired with an AST-audited zero-float SymPy test suite at \url{https://github.com/lluiseriksson/congruence-rigidity-fusion-bound-v2} (tag \texttt{v1.0.0}; record \url{https://airr.science/papers/ARR-2026-7S1XA3PZEB9QM8FQ/}).
+\end{abstract}
+
+\noindent\textbf{Keywords:} transfer kernels; diagonal congruence; Hilbert projective diameter; Birkhoff--Hopf contraction; spectral gap; Ising model; formal verification in Lean~4.
+
+\section{Introduction}
+\label{sec:intro}
+
+Let $M \in \R_{>0}^{n \times n}$ ($n \ge 2$) be a real symmetric matrix with strictly positive entries, and let $D = \diag(d_1,\dots,d_n)$ be an invertible diagonal matrix with $d_i > 0$ for every $i \in \{1,\dots,n\}$. The transformation
+\begin{equation}
+  M \longmapsto D M D
+  \label{eq:congruence}
+\end{equation}
+is a \emph{positive-diagonal congruence}. It arises naturally whenever a statistical-mechanical transfer kernel $K(\sigma,\tau)$ is weighted by a strictly positive site measure $w(\sigma) > 0$: the unsymmetric transfer matrix $W K$ with $W = \diag(w)$ is similar to the symmetric matrix $W^{1/2} K W^{1/2} = D K D$ with $D = \diag(\sqrt{w})$, and therefore has the same spectrum.
+
+Congruence is fundamentally weaker than similarity. A similarity $M \mapsto S M S^{-1}$ preserves the characteristic polynomial and all spectral invariants, whereas congruence preserves the quadratic form only up to a non-isometric change of variables. This raises a sharp structural question that directly governs volume-uniform spectral-gap estimates for weighted transfer operators:
+\begin{quote}
+\emph{Which spectral and geometric invariants of an entrywise-positive symmetric kernel survive positive-diagonal congruence, exactly how far can the subdominant spectral ratio move along the orbit $\{D M D : D > 0\text{ diagonal}\}$, and when is its supremum attained?}
+\end{quote}
+
+\paragraph{The spectral quantity.}
+Throughout, every matrix $T = D M D$ is real symmetric and entrywise strictly positive. By the Perron--Frobenius theorem \cite[\S8.2]{HornJohnson2013}, its spectral radius $\rho(T) > 0$ is a simple eigenvalue possessing a strictly positive eigenvector $\Omega \in \R_{>0}^n$, and every other eigenvalue $\lambda \in \sigma(T) \setminus \{\rho(T)\}$ is real and satisfies $|\lambda| < \rho(T)$. We track the \emph{subdominant spectral ratio}
+\begin{equation}
+  r(T) := \frac{\max\bigl\{|\lambda| : \lambda \in \sigma(T),\,\lambda \neq \rho(T)\bigr\}}{\rho(T)} \in [0, 1).
+  \label{eq:subdom-ratio}
+\end{equation}
+Because we explicitly allow indefinite positive matrices $M$ (where the largest subdominant modulus can come from the most negative eigenvalue $\lambda_{\min}(T) < 0$), taking the maximum modulus over $\sigma(T) \setminus \{\rho(T)\}$ is essential; ordering eigenvalues algebraically does not agree with \eqref{eq:subdom-ratio} once negative eigenvalues occur.
+
+\begin{remark}[Notation relative to Eveson--Nussbaum]
+\label{rem:en-notation}
+Our $r(T)$ coincides with the \emph{spectral clearance} $q(L)$ of Eveson and Nussbaum \cite[eq.~(5)]{EvesonNussbaum1995}, whereas their $r(L)$ denotes the spectral radius $\rho(T)$. Likewise, in Bauer, Deutsch, and Stoer \cite{BauerDeutschStoer1969}, our $r(T)$ is written $|\lambda(A)|/\pi(A)$.
+\end{remark}
+
+\paragraph{Scope and relation to companion work.}
+This manuscript does \emph{not} prove or disprove a volume-uniform spectral gap for any specific coupled lattice spin model or lattice gauge theory, and no claim is made for gauge theories in any dimension. Rather, in the context of companion machine-checked studies of $\Z_2$ lattice transfer slices \cite{Eriksson2026Blind,Eriksson2026Vacuum,Eriksson2026OneMass,Eriksson2026Bridges}, it isolates the exact structural wall separating congruence-invariant arguments from weight-sensitive contraction arguments: any proof of an $L$-uniform spectral gap (such as Dobrushin or Schur--Harnack contraction inside a physical coupling window \cite{Eriksson2026OneMass,Eriksson2026Bridges}) must exploit properties of the site weight $D$ that positive-diagonal congruence can vary.
+
+\paragraph{Summary of main results and organization.}
+Section~\ref{sec:rigid} records the rigid half of positive-diagonal congruence: quadratic-form definiteness (Theorem~\ref{thm:definiteness}) and cross-ratio / Hilbert projective diameter invariance (Lemma~\ref{lem:delta-inv}). Section~\ref{sec:hopf} gives a completely self-contained, logarithm-free proof of the finite-dimensional Hopf--Dobrushin--Birkhoff spectral bound (Theorem~\ref{thm:hopf-dobrushin}), removing the black-box import of earlier drafts and exposing the exact equality slack $(1-\phi)t^2$. Section~\ref{sec:suprema} evaluates $\sup_{D>0} r(DMD)$ exactly in both pure regimes of the diagonal-normalized kernel $\widetilde{M}_{ij} = M_{ij}/\sqrt{M_{ii}M_{jj}}$: the sub-diagonal regime $\widetilde{M}_{ij} \le 1$ (Theorem~\ref{thm:subdiag-sup}, valid for all positive semidefinite kernels and all $\mu \in (0,1]$) and the anti-correlated super-diagonal regime $\widetilde{M}_{ij} \ge 1$ (Theorem~\ref{thm:superdiag-sup}), both proved without spectral-continuity limits. Theorem~\ref{thm:mixed-gap} then exhibits an explicit $3\times 3$ mixed-regime matrix $M_{\mathrm{mix}}$ proving that once $\widetilde{M}_{ij}$ crosses $1$, pair optimality and Birkhoff saturation fail simultaneously. Section~\ref{sec:attainment} proves the exact if-and-only-if classification of attainment and maximizing weights in both pure regimes (Theorem~\ref{thm:attainment}), yielding strict non-attainment whenever $\rank(M) \ge 3$ (Corollary~\ref{cor:non-attainment}). Section~\ref{sec:ising} specializes to the $L$-site Ising kernel $K_\beta^{(L)}$, proving the antipodal fusion identity (Theorem~\ref{thm:fusion-id}), the rigorous no-go corollary for congruence-invariant bounds (Theorem~\ref{thm:no-uniform} and Corollary~\ref{cor:nogo}), exchangeable cluster monotonicity (Proposition~\ref{prop:exchangeable}), and the exact open-chain and periodic-ring domain-wall deficit asymptotics under physical ferromagnetic weights $w_\gamma$ (Theorem~\ref{thm:domain-wall}). Section~\ref{sec:formal} summarizes the standalone Lean~4.36.0 formalization and zero-float symbolic test suite (\url{https://github.com/lluiseriksson/congruence-rigidity-fusion-bound-v2}, tag \texttt{v1.0.0}; archival record \url{https://airr.science/papers/ARR-2026-7S1XA3PZEB9QM8FQ/}), and Section~\ref{sec:prior} discusses prior literature and open problems.
+
+\section{The Rigid Half: Definiteness and Projective Geometry}
+\label{sec:rigid}
+
+For any matrix $M \in \R^{n\times n}$ and vector $x \in \R^n$, write $q_M(x) := \sum_{i,j=1}^n x_i M_{ij} x_j$ for the associated quadratic form.
+
+\begin{lemma}[Change of variable]
+\label{lem:quad-congr}
+For every $M \in \R^{n\times n}$, every diagonal $D = \diag(d_1,\dots,d_n)$, and every $x \in \R^n$,
+\begin{equation}
+  q_{DMD}(x) = q_M(Dx), \qquad (Dx)_i := d_i x_i.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $(DMD)_{ij} = d_i M_{ij} d_j$, substituting and reassociating yields $\sum_{i,j} x_i (d_i M_{ij} d_j) x_j = \sum_{i,j} (d_i x_i) M_{ij} (d_j x_j) = q_M(Dx)$.
+\end{proof}
+
+\begin{theorem}[Definiteness rigidity]
+\label{thm:definiteness}
+Let $D = \diag(d_1,\dots,d_n)$ satisfy $d_i \neq 0$ for every $i \in \{1,\dots,n\}$. Then $DMD$ is positive definite if and only if $M$ is positive definite, and negative definite if and only if $M$ is negative definite.
+\end{theorem}
+
+\begin{proof}
+Since $d_i \neq 0$ for all $i$, the map $x \mapsto Dx$ is a bijection on $\R^n \setminus \{0\}$ with inverse $y \mapsto D^{-1}y$. By Lemma~\ref{lem:quad-congr}, $\{q_{DMD}(x) : x \neq 0\} = \{q_M(y) : y \neq 0\}$, so strict positivity (respectively, strict negativity) on $\R^n \setminus \{0\}$ is preserved in both directions.
+\end{proof}
+
+Theorem~\ref{thm:definiteness} is the definite case of Sylvester's law of inertia \cite{Sylvester1852,HornJohnson2013}, isolated here because its proof uses only the quadratic form with no diagonalization or eigenvalue counting. Invertibility of $D$ is essential: setting $k$ diagonal entries to zero drops the rank by at least $k$ and destroys definiteness.
+
+The second rigid invariant is projective rather than quadratic. For any entrywise-positive matrix $T \in \R_{>0}^{n\times n}$, define the \emph{minimum cross-ratio} and \emph{Hilbert projective diameter} \cite{Birkhoff1957,Seneta2006} by
+\begin{equation}
+  \phi(T) := \min_{1 \le i,j,k,l \le n} \frac{T_{ik} T_{jl}}{T_{jk} T_{il}} \in (0, 1],
+  \qquad
+  \Delta(T) := \max_{1 \le i,j,k,l \le n} \log \frac{T_{ik} T_{jl}}{T_{jk} T_{il}} = \log\!\left(\frac{1}{\phi(T)}\right) \ge 0.
+  \label{eq:phi-delta}
+\end{equation}
+Because swapping $i \leftrightarrow j$ inverts each cross-ratio, $\max_{i,j,k,l} \frac{T_{ik}T_{jl}}{T_{jk}T_{il}} = \phi(T)^{-1}$ identically, and $\phi(T) \le 1$ by taking $i = j$.
+
+\begin{lemma}[Projective invariance under positive-diagonal congruence]
+\label{lem:delta-inv}
+For every $M \in \R_{>0}^{n\times n}$, every positive diagonal $D = \diag(d_1,\dots,d_n)$ ($d_i > 0$), and all $i,j,k,l \in \{1,\dots,n\}$,
+\begin{equation}
+  \frac{(DMD)_{ik}(DMD)_{jl}}{(DMD)_{jk}(DMD)_{il}} = \frac{M_{ik} M_{jl}}{M_{jk} M_{il}}.
+\end{equation}
+In particular, $\phi(DMD) = \phi(M)$ and $\Delta(DMD) = \Delta(M)$.
+\end{lemma}
+
+\begin{proof}
+Expanding $(DMD)_{ab} = d_a d_b M_{ab}$, both numerator and denominator acquire the common nonzero factor $d_i d_j d_k d_l$, which cancels identically.
+\end{proof}
+
+\section{Self-Contained Proof of the Hopf--Dobrushin--Birkhoff Bound}
+\label{sec:hopf}
+
+In finite dimensions, the classical spectral bound $r(T) \le \tanh(\Delta(T)/4)$ \cite{Birkhoff1957,Hopf1963,BauerDeutschStoer1969,Bushell1973,EvesonNussbaum1995,Seneta2006} admits a short, completely self-contained algebraic proof via Dobrushin's ergodicity coefficient on the Perron-similar stochastic matrix. Beyond removing any external black-box import, the proof isolates an explicit quadratic slack $(1-\phi)t^2$ that yields the complete attainment classification of Section~\ref{sec:attainment}.
+
+\begin{lemma}[Master Hopf--Dobrushin inequality]
+\label{lem:hopf-master}
+Let $A, B, \phi \in \R$ satisfy $0 \le B \le A \le 1$, $0 < \phi \le 1$, and
+\begin{equation}
+  B(1 - A) \ge \phi\, A(1 - B).
+  \label{eq:cross-sum}
+\end{equation}
+Set $S := A - B \in [0, 1]$ and $t := A + B - 1 \in [-1, 1]$. Then
+\begin{equation}
+  (1 - S)^2 - \phi(1 + S)^2 = (1 - \phi)t^2 + 4\bigl(B(1 - A) - \phi A(1 - B)\bigr) \ge (1 - \phi)t^2 \ge 0.
+  \label{eq:hopf-master}
+\end{equation}
+Consequently,
+\begin{equation}
+  S \le \frac{1 - \sqrt{\phi}}{1 + \sqrt{\phi}}.
+  \label{eq:S-bound}
+\end{equation}
+Moreover, if $\phi < 1$, equality holds in \eqref{eq:S-bound} if and only if $A + B = 1$ (i.e., $t = 0$) and $B(1 - A) = \phi A(1 - B)$.
+\end{lemma}
+
+\begin{proof}
+Because $A = (1 + S + t)/2$ and $B = (1 - S + t)/2$, direct expansion gives the exact identities
+\begin{align*}
+  4A(1 - B) &= (1 + S + t)(1 + S - t) = (1 + S)^2 - t^2, \\
+  4B(1 - A) &= (1 - S + t)(1 - S - t) = (1 - S)^2 - t^2.
+\end{align*}
+Subtracting $\phi$ times the first identity from the second yields \eqref{eq:hopf-master} immediately. Since $0 < \phi \le 1$, both terms on the right-hand side of \eqref{eq:hopf-master} are nonnegative, so $(1 - S)^2 \ge \phi(1 + S)^2$. Because $1 - S \ge 0$ and $\sqrt{\phi}(1 + S) > 0$, taking square roots gives $1 - S \ge \sqrt{\phi}(1 + S)$, which rearranges to \eqref{eq:S-bound}. When $\phi < 1$, equality in \eqref{eq:S-bound} holds if and only if the left-hand side of \eqref{eq:hopf-master} vanishes, which forces $(1-\phi)t^2 = 0$ (hence $t = 0$) and $B(1-A) = \phi A(1-B)$.
+\end{proof}
+
+\begin{theorem}[Self-contained Hopf--Dobrushin--Birkhoff spectral bound]
+\label{thm:hopf-dobrushin}
+Let $T \in \R_{>0}^{n\times n}$ ($n \ge 2$) be an entrywise-positive matrix (not necessarily symmetric) with Perron root $\rho = \rho(T) > 0$ and strictly positive right Perron eigenvector $\Omega \in \R_{>0}^n$ ($T\Omega = \rho\Omega$). Define the row-stochastic matrix $P_{ij} := T_{ij}\Omega_j / (\rho\Omega_i)$ and its Dobrushin ergodicity coefficient
+\begin{equation}
+  \tau_1(P) := \max_{1 \le i,j \le n} \frac{1}{2}\sum_{k=1}^n |P_{ik} - P_{jk}|.
+\end{equation}
+Then
+\begin{equation}
+  r(T) \le \tau_1(P) \le \frac{1 - \sqrt{\phi(T)}}{1 + \sqrt{\phi(T)}} = \tanh\!\left(\frac{\Delta(T)}{4}\right).
+  \label{eq:hopf-chain}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+First, $P = \rho^{-1}\diag(\Omega)^{-1} T \diag(\Omega)$ is similar to $\rho^{-1} T$, so $\sigma(P) = \rho^{-1}\sigma(T)$, $r(T) = \max\{|\zeta| : \zeta \in \sigma(P),\,\zeta \neq 1\}$, and $P_{ij} > 0$ with $\sum_{k=1}^n P_{ik} = 1$ for every $i$. Moreover, $\phi(P) = \phi(T)$ because $(P_{ik}P_{jl})/(P_{jk}P_{il}) = (T_{ik}T_{jl})/(T_{jk}T_{il})$ identically.
+
+Second, to prove $\tau_1(P) \le (1-\sqrt{\phi})/(1+\sqrt{\phi})$ where $\phi := \phi(T)$, fix any rows $i, j \in \{1,\dots,n\}$ and partition $\{1,\dots,n\} = K_+ \sqcup K_-$ by $K_+ := \{k : P_{ik} \ge P_{jk}\}$ and $K_- := \{k : P_{ik} < P_{jk}\}$. Set
+\[
+  A := \sum_{k \in K_+} P_{ik}, \qquad B := \sum_{k \in K_+} P_{jk}.
+\]
+Then $\sum_{l \in K_-} P_{il} = 1 - A$, $\sum_{l \in K_-} P_{jl} = 1 - B$, $0 \le B \le A \le 1$, and
+\begin{equation}
+  S_{ij} := \frac{1}{2}\sum_{k=1}^n |P_{ik} - P_{jk}| = \sum_{k \in K_+}(P_{ik} - P_{jk}) = \sum_{l \in K_-}(P_{jl} - P_{il}) = A - B.
+  \label{eq:Sij-def}
+\end{equation}
+For every $k \in K_+$ and $l \in K_-$, the definition of $\phi = \phi(P)$ gives $P_{jk} P_{il} \ge \phi\, P_{ik} P_{jl}$. Summing over all $(k,l) \in K_+ \times K_-$ yields $B(1 - A) \ge \phi A(1 - B)$. Applying Lemma~\ref{lem:hopf-master} gives $S_{ij} \le (1 - \sqrt{\phi})/(1 + \sqrt{\phi})$ for all $i,j$, and taking the maximum over $i,j$ gives the middle inequality in \eqref{eq:hopf-chain}.
+
+Third, to prove $r(T) \le \tau_1(P)$, let $P v = \zeta v$ with $\zeta \in \sigma(P) \setminus \{1\}$ and $v \in \C^n \setminus \{0\}$. Since $P\mathbf{1} = \mathbf{1}$ and $\zeta \neq 1$, $v$ is non-constant, so its diameter $\delta(v) := \max_{i,j} |v_i - v_j|$ is strictly positive (when $T$ is symmetric, $\zeta \in \R$ and $v \in \R^n$, so $\delta(v) = \osc(v) := \max_i v_i - \min_i v_i$). Choose $i, j$ attaining $\delta(v)$. If $S_{ij} = 0$, then rows $i$ and $j$ coincide, so $\zeta(v_i - v_j) = (Pv)_i - (Pv)_j = 0$, giving $\zeta = 0 \le \tau_1(P)$. If $S_{ij} > 0$, define probability weights $p_k := (P_{ik} - P_{jk})/S_{ij}$ on $K_+$ and $q_l := (P_{jl} - P_{il})/S_{ij}$ on $K_-$. Then
+\begin{equation}
+  |\zeta|\,\delta(v) = |(Pv)_i - (Pv)_j|
+  = S_{ij}\Bigl|\sum_{k \in K_+} p_k v_k - \sum_{l \in K_-} q_l v_l\Bigr|
+  = S_{ij}\Bigl|\sum_{k \in K_+, l \in K_-} p_k q_l (v_k - v_l)\Bigr|
+  \le S_{ij}\,\delta(v),
+  \label{eq:osc-contraction}
+\end{equation}
+and dividing by $\delta(v) > 0$ yields $|\zeta| \le S_{ij} \le \tau_1(P)$. Finally, with $u := \phi^{-1/4} = e^{\Delta(T)/4}$,
+\[
+  \tanh\!\left(\frac{\Delta(T)}{4}\right) = \frac{u - u^{-1}}{u + u^{-1}} = \frac{u^2 - 1}{u^2 + 1} = \frac{\phi^{-1/2} - 1}{\phi^{-1/2} + 1} = \frac{1 - \sqrt{\phi(T)}}{1 + \sqrt{\phi(T)}},
+\]
+completing the proof of \eqref{eq:hopf-chain}.
+\end{proof}
+
+\begin{remark}[Sharpness of Theorem~\ref{thm:hopf-dobrushin} at every diameter]
+\label{rem:sharp-delta}
+For any $\delta > 0$, setting $\mu = e^{-\delta/2} \in (0,1)$ and $M = \begin{psmallmatrix}1 & \mu\\ \mu & 1\end{psmallmatrix}$ gives $\phi(M) = \mu^2$, $\Delta(M) = \delta$, and eigenvalues $1 \pm \mu$, so $r(M) = (1-\mu)/(1+\mu) = \tanh(\delta/4)$ at $D = I$. Thus no bound depending on $\Delta(T)$ alone can improve \eqref{eq:hopf-chain} uniformly across positive-diagonal orbits. Along the orbit $D = \diag(1, d)$, however, $\Delta(DMD) \equiv \delta$ remains constant while $r(DMD)$ drops strictly below $\tanh(\delta/4)$ whenever $d \neq 1$ (Figure~\ref{fig:fusion-orbit}(b)). This explains why sharper bounds such as Bauer--Deutsch--Stoer \cite{BauerDeutschStoer1969} must depend on the Perron eigenvector $\Omega$, which congruence moves.
+\end{remark}
+
+\section{Exact Orbit Suprema in Pure Regimes and the Mixed-Regime Gap}
+\label{sec:suprema}
+
+Given any symmetric $M \in \R_{>0}^{n\times n}$ ($n \ge 2$), the diagonal matrix $D_0 := \diag(M_{11}^{-1/2}, \dots, M_{nn}^{-1/2})$ is strictly positive, so the \emph{diagonal-normalized kernel}
+\begin{equation}
+  \widetilde{M} := D_0 M D_0, \qquad \widetilde{M}_{ij} = \frac{M_{ij}}{\sqrt{M_{ii} M_{jj}}} > 0, \qquad \widetilde{M}_{ii} = 1,
+  \label{eq:M-tilde}
+\end{equation}
+generates the exact same positive-diagonal congruence orbit: $\{D M D : D > 0\text{ diag}\} = \{D \widetilde{M} D : D > 0\text{ diag}\}$. In particular, no unit-diagonal hypothesis is needed on $M$ itself.
+
+To build lower bounds that remain strictly inside the positive-diagonal orbit (without invoking spectral continuity or passing to the singular boundary $d_k = 0$), we use an explicit finite-$\varepsilon$ concentration diagonal.
+
+\begin{proposition}[Orbit-preserving two-site concentration]
+\label{prop:conc}
+Fix distinct indices $p \neq q$ in $\{1,\dots,n\}$ and $\varepsilon \in (0, 1]$, and let $D_\varepsilon := \diag(d_1,\dots,d_n)$ with $d_p = d_q = 1$ and $d_k = \varepsilon$ for $k \notin \{p, q\}$. Then $D_\varepsilon$ is strictly positive, and for every matrix $A \in \R^{n\times n}$,
+\begin{equation}
+  (D_\varepsilon A D_\varepsilon)_{pp} = A_{pp}, \quad
+  (D_\varepsilon A D_\varepsilon)_{qq} = A_{qq}, \quad
+  (D_\varepsilon A D_\varepsilon)_{pq} = A_{pq}, \quad
+  (D_\varepsilon A D_\varepsilon)_{qp} = A_{qp},
+  \label{eq:conc-block}
+\end{equation}
+while $|(D_\varepsilon A D_\varepsilon)_{ij}| \le \varepsilon |A_{ij}|$ whenever $i \notin \{p, q\}$ or $j \notin \{p, q\}$, and $|(D_\varepsilon A D_\varepsilon)_{ij}| = \varepsilon^2 |A_{ij}|$ whenever $i, j \notin \{p, q\}$.
+\end{proposition}
+
+\begin{proof}
+Immediate from $(D_\varepsilon A D_\varepsilon)_{ij} = d_i d_j A_{ij}$, $d_p = d_q = 1$, and $d_k = \varepsilon \in (0, 1]$ off $\{p,q\}$.
+\end{proof}
+
+\subsection{Sub-diagonal regime (\texorpdfstring{$\widetilde{M}_{ij} \le 1$}{M-tilde <= 1}, including all positive semidefinite kernels)}
+
+Every positive semidefinite matrix $M \in \R_{>0}^{n\times n}$ satisfies $M_{ij}^2 \le M_{ii} M_{jj}$ by the $2\times 2$ principal-minor inequality, hence $\widetilde{M}_{ij} \le 1$ automatically; the class $\widetilde{M}_{ij} \le 1$ is strictly larger and includes indefinite correlation matrices as well.
+
+\begin{lemma}[Diameter in the sub-diagonal regime]
+\label{lem:subdiag-delta}
+Let $M \in \R_{>0}^{n\times n}$ ($n \ge 2$) be symmetric with $\widetilde{M}_{ij} \le 1$ for all $i, j$, and let $\mu := \min_{i \neq j} \widetilde{M}_{ij} \in (0, 1]$. Then $\phi(M) = \mu^2$ and $\Delta(M) = 2\log(1/\mu)$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:delta-inv}, $\phi(M) = \phi(\widetilde{M})$. For all $i,j,k,l$, $\widetilde{M}_{ik}, \widetilde{M}_{jl} \ge \mu$ and $\widetilde{M}_{jk}, \widetilde{M}_{il} \le 1$, so $(\widetilde{M}_{ik}\widetilde{M}_{jl})/(\widetilde{M}_{jk}\widetilde{M}_{il}) \ge \mu^2$. Choosing $i = l = p$ and $j = k = q$ on a pair $\{p, q\}$ attaining $\widetilde{M}_{pq} = \mu$ gives $(\widetilde{M}_{pq}\widetilde{M}_{qp})/(\widetilde{M}_{qq}\widetilde{M}_{pp}) = \mu^2$. (Attainment of $\mu = \min_{i\neq j}\widetilde{M}_{ij}$ is necessary: $M = J_n$ satisfies $\widetilde{M}_{ij} \ge \frac{1}{2}$ yet has $\phi(J_n) = 1$, $\Delta(J_n) = 0$.)
+\end{proof}
+
+\begin{theorem}[Exact orbit supremum in the sub-diagonal regime]
+\label{thm:subdiag-sup}
+Let $M \in \R_{>0}^{n\times n}$ ($n \ge 2$) be symmetric with $\widetilde{M}_{ij} \le 1$ for all $i,j$, and set $\mu := \min_{i \neq j} \widetilde{M}_{ij} \in (0, 1]$. Then
+\begin{equation}
+  \sup_{D > 0\text{ \rm diag}} r(D M D) = \frac{1 - \mu}{1 + \mu}.
+  \label{eq:subdiag-sup}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+\emph{Upper bound.} For any positive diagonal $D$, Lemmas~\ref{lem:delta-inv} and \ref{lem:subdiag-delta} give $\phi(DMD) = \phi(M) = \mu^2$, so Theorem~\ref{thm:hopf-dobrushin} yields $r(DMD) \le (1 - \mu)/(1 + \mu)$.
+
+\emph{Lower bound (limit-free).} Passing to $\widetilde{M} = D_0 M D_0$ leaves the orbit unchanged. Fix $p \neq q$ with $\widetilde{M}_{pq} = \mu$, let $D_\varepsilon$ be as in Proposition~\ref{prop:conc} for $\varepsilon \in (0, 1]$, and put $T_\varepsilon := D_\varepsilon \widetilde{M} D_\varepsilon$. Then $T_\varepsilon$ is symmetric, entrywise positive, and its $\{p,q\}$-block is $\begin{psmallmatrix}1 & \mu\\ \mu & 1\end{psmallmatrix}$. Let $\rho_\varepsilon = \rho(T_\varepsilon)$ and $\Omega \in \R_{>0}^n$ be its Perron eigenpair. By the variational characterization of the second largest eigenvalue $\lambda_1(T_\varepsilon)$ of a real symmetric matrix \cite[\S4.2]{HornJohnson2013},
+\[
+  \lambda_1(T_\varepsilon) = \max\left\{\frac{\langle x, T_\varepsilon x\rangle}{\|x\|^2} : x \perp \Omega,\; x \neq 0\right\}.
+\]
+Choose the two-supported fluctuation witness $x := \Omega_q e_p - \Omega_p e_q$. Because $\Omega > 0$, we have $\|x\|^2 = \Omega_q^2 + \Omega_p^2 > 0$, and $\langle \Omega, x\rangle = \Omega_p\Omega_q - \Omega_q\Omega_p = 0$ identically. Evaluating the quadratic form on the preserved $\{p,q\}$-block yields the exact identity
+\begin{equation}
+  \langle x, T_\varepsilon x\rangle = \Omega_q^2 + \Omega_p^2 - 2\mu\,\Omega_p\Omega_q
+  = (1 - \mu)(\Omega_q^2 + \Omega_p^2) + \mu(\Omega_p - \Omega_q)^2 \ge (1 - \mu)\|x\|^2.
+  \label{eq:fluct-id}
+\end{equation}
+Hence $\lambda_1(T_\varepsilon) \ge 1 - \mu \ge 0$ for every $\mu \in (0, 1]$ (including the boundary $\mu = 1$, where $1 - \mu = 0$ and $|\lambda_1(T_\varepsilon)| \ge 0$), so the subdominant modulus is at least $1 - \mu$.
+
+For the denominator, every row sum of $T_\varepsilon$ is bounded above by $1 + \mu + (n-2)\varepsilon \le 1 + \mu + n\varepsilon$: rows $p$ and $q$ each contribute $1 + \mu$ from $\{p,q\}$ and at most $\varepsilon$ from each of the remaining $n-2$ entries, while rows outside $\{p,q\}$ contribute at most $2\varepsilon + (n-2)\varepsilon^2 \le n\varepsilon$. Evaluating $(T_\varepsilon \Omega)_{i^*} = \rho_\varepsilon \Omega_{i^*}$ at $i^* \in \arg\max_i \Omega_i$ gives $\rho_\varepsilon \le \max_i \sum_j (T_\varepsilon)_{ij} \le 1 + \mu + n\varepsilon$. Consequently,
+\begin{equation}
+  r(T_\varepsilon) \ge \frac{1 - \mu}{1 + \mu + n\varepsilon} \qquad \text{for every } \varepsilon \in (0, 1].
+  \label{eq:subdiag-eps}
+\end{equation}
+For any $t < (1 - \mu)/(1 + \mu)$, the right-hand side of \eqref{eq:subdiag-eps} exceeds $t$ at $\varepsilon = 1$ whenever $t \le 0$ (note that if $\mu = 1$, then $t < 0 = (1-\mu)/(1+\mu+n)$), and at any $\varepsilon \in (0, \min\{1, ((1-\mu) - t(1+\mu))/(2tn)\}]$ whenever $t > 0$. Because $D_\varepsilon D_0$ is strictly positive, the orbit supremum is at least $(1 - \mu)/(1 + \mu)$.
+\end{proof}
+
+\subsection{Super-diagonal regime (\texorpdfstring{$\widetilde{M}_{ij} \ge 1$}{M-tilde >= 1}, anti-correlated indefinite kernels)}
+
+When every off-diagonal normalized entry satisfies $\widetilde{M}_{ij} \ge 1$ with $\alpha_{\max} := \max_{i\neq j}\widetilde{M}_{ij} > 1$, the matrix $M$ is necessarily indefinite (its $2\times 2$ principal minor on an attaining pair has determinant $1 - \alpha_{\max}^2 < 0$), and the extremal subdominant eigenvalue is \emph{negative}. Remarkably, the Birkhoff bound is again exact on the orbit and admits a limit-free finite-$\varepsilon$ proof.
+
+\begin{theorem}[Exact orbit supremum in the super-diagonal regime]
+\label{thm:superdiag-sup}
+Let $M \in \R_{>0}^{n\times n}$ ($n \ge 2$) be symmetric with $\widetilde{M}_{ij} \ge 1$ for all $i,j$, and set $\alpha := \max_{i\neq j} \widetilde{M}_{ij} \ge 1$. Then $\phi(M) = \alpha^{-2}$, $\Delta(M) = 2\log\alpha$, and
+\begin{equation}
+  \sup_{D > 0\text{ \rm diag}} r(D M D) = \frac{\alpha - 1}{\alpha + 1}.
+  \label{eq:superdiag-sup}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+If $\alpha = 1$, then $\widetilde{M} = J_n$ has rank $1$, so $r(DMD) = 0 = (\alpha - 1)/(\alpha + 1)$ for all $D>0$. Assume $\alpha > 1$.
+
+\emph{Upper bound.} Since $1 \le \widetilde{M}_{ab} \le \alpha$ for all $a,b$, every cross-ratio satisfies $(\widetilde{M}_{ik}\widetilde{M}_{jl})/(\widetilde{M}_{jk}\widetilde{M}_{il}) \ge 1/\alpha^2$, with equality at $i = k = p$, $j = l = q$ for a pair $\{p,q\}$ attaining $\widetilde{M}_{pq} = \alpha$. Thus $\phi(DMD) = \phi(\widetilde{M}) = \alpha^{-2}$ by Lemma~\ref{lem:delta-inv}, and Theorem~\ref{thm:hopf-dobrushin} gives $r(DMD) \le (1 - \alpha^{-1})/(1 + \alpha^{-1}) = (\alpha - 1)/(\alpha + 1)$.
+
+\emph{Lower bound (limit-free).} Fix $p \neq q$ with $\widetilde{M}_{pq} = \alpha$, set $T_\varepsilon := D_\varepsilon \widetilde{M} D_\varepsilon$ for $0 < \varepsilon \le \frac{1}{n\alpha}$ (note $\frac{1}{n\alpha} < \frac{1}{2} < 1$), and let $(\rho_\varepsilon, \Omega)$ be its Perron eigenpair ($\Omega > 0$). Testing $e_p + e_q$ in the Rayleigh quotient gives
+\[
+  \rho_\varepsilon \ge \frac{\langle e_p + e_q, T_\varepsilon (e_p + e_q)\rangle}{\|e_p + e_q\|^2} = \frac{1 + 2\alpha + 1}{2} = 1 + \alpha,
+\]
+while the maximum row sum gives $\rho_\varepsilon \le 1 + \alpha + (n - 2)\alpha\varepsilon \le 1 + \alpha + n\alpha\varepsilon$. If $n = 2$, then $T_\varepsilon = \begin{psmallmatrix}1 & \alpha\\ \alpha & 1\end{psmallmatrix}$ already has eigenvalues $1 \pm \alpha$ and $r(T_\varepsilon) = (\alpha - 1)/(\alpha + 1)$. For $n \ge 3$, set $M_{\mathrm{out}} := \max_{k \notin \{p,q\}} \Omega_k$ and let $k^* \notin \{p,q\}$ attain $M_{\mathrm{out}}$. \[
+  \bigl(1 + \alpha - \varepsilon^2(n-2)\alpha\bigr) M_{\mathrm{out}} \le \varepsilon\alpha(\Omega_p + \Omega_q),
+\]
+obtained from the $k^*$-th eigenvector equation
+\[
+  (1 + \alpha) M_{\mathrm{out}} \le \rho_\varepsilon \Omega_{k^*}
+  = \varepsilon(\widetilde{M}_{k^* p}\Omega_p + \widetilde{M}_{k^* q}\Omega_q) + \varepsilon^2 \sum_{j \notin \{p,q\}} \widetilde{M}_{k^* j}\Omega_j
+  \le \varepsilon\alpha(\Omega_p + \Omega_q) + \varepsilon^2(n-2)\alpha M_{\mathrm{out}}.
+\]
+Since $\varepsilon \le \frac{1}{n\alpha}$ implies $\varepsilon^2(n-2)\alpha \le \frac{n-2}{n^2\alpha} < 1$, we have $1 + \alpha - \varepsilon^2(n-2)\alpha > \alpha$, and dividing by $\alpha > 0$ yields
+\begin{equation}
+  M_{\mathrm{out}} \le \varepsilon(\Omega_p + \Omega_q).
+  \label{eq:Mout-bound}
+\end{equation}
+Now subtract the $q$-th eigenvector equation from the $p$-th eigenvector equation of $T_\varepsilon\Omega = \rho_\varepsilon\Omega$. Because $(T_\varepsilon)_{pp} = (T_\varepsilon)_{qq} = 1$ and $(T_\varepsilon)_{pq} = (T_\varepsilon)_{qp} = \alpha$, we obtain the exact Perron-row difference identity
+\begin{equation}
+  (\rho_\varepsilon - 1 + \alpha)(\Omega_p - \Omega_q) = \varepsilon \sum_{k \notin \{p,q\}} (\widetilde{M}_{pk} - \widetilde{M}_{qk})\Omega_k.
+  \label{eq:perron-diff}
+\end{equation}
+Because $\rho_\varepsilon - 1 + \alpha \ge 2\alpha$ and $|\widetilde{M}_{pk} - \widetilde{M}_{qk}| \le \alpha - 1 < \alpha$, combining \eqref{eq:Mout-bound} and \eqref{eq:perron-diff} yields
+\[
+  2\alpha|\Omega_p - \Omega_q| \le \varepsilon(n-2)\alpha M_{\mathrm{out}} \le \varepsilon^2(n-2)\alpha(\Omega_p + \Omega_q)
+  \implies |\Omega_p - \Omega_q| \le \frac{n-2}{2}\varepsilon^2(\Omega_p + \Omega_q).
+\]
+Squaring and applying $(\Omega_p + \Omega_q)^2 \le 2(\Omega_p^2 + \Omega_q^2)$ gives $(\Omega_p - \Omega_q)^2 \le \frac{1}{2}(n-2)^2\varepsilon^4(\Omega_p^2 + \Omega_q^2)$. Evaluating the same fluctuation witness $x = \Omega_q e_p - \Omega_p e_q \perp \Omega$ via \eqref{eq:fluct-id} with $c = \alpha$ gives
+\[
+  \lambda_{\min}(T_\varepsilon) \le \frac{\langle x, T_\varepsilon x\rangle}{\|x\|^2}
+  = (1 - \alpha) + \alpha\frac{(\Omega_p - \Omega_q)^2}{\Omega_p^2 + \Omega_q^2}
+  \le (1 - \alpha) + \frac{\alpha(n-2)^2}{2}\varepsilon^4.
+\]
+Hence $-\lambda_{\min}(T_\varepsilon) \ge (\alpha - 1) - \frac{1}{2}\alpha(n-2)^2\varepsilon^4$, and dividing by $\rho_\varepsilon \le 1 + \alpha + n\alpha\varepsilon$ gives, for every $0 < \varepsilon \le \frac{1}{n\alpha}$,
+\begin{equation}
+  r(T_\varepsilon) \ge \frac{|\lambda_{\min}(T_\varepsilon)|}{\rho_\varepsilon}
+  \ge \frac{(\alpha - 1) - \frac{1}{2}\alpha(n-2)^2\varepsilon^4}{1 + \alpha + n\alpha\varepsilon}.
+  \label{eq:superdiag-eps}
+\end{equation}
+As $\varepsilon \downarrow 0$ the right-hand side approaches $(\alpha - 1)/(\alpha + 1)$ monotonically from below for $\varepsilon$ sufficiently small (an explicit rational $\varepsilon \in (0, \frac{1}{n\alpha}]$ beats any $t < (\alpha-1)/(\alpha+1)$), proving \eqref{eq:superdiag-sup}.
+\end{proof}
+
+\subsection{The mixed regime: simultaneous failure of pair optimality and Birkhoff saturation}
+
+Theorems~\ref{thm:subdiag-sup} and \ref{thm:superdiag-sup} evaluate $\sup_{D>0} r(DMD)$ whenever $\widetilde{M}_{ij}$ lies wholly on one side of $1$: in both pure regimes, $\sup_{D>0} r(DMD)$ equals both the best $2\times 2$ principal-minor ratio $\max_{p\neq q} r(\widetilde{M}_{\{p,q\}})$ and the Birkhoff bound $\tanh(\Delta(M)/4)$. It is natural to ask whether this coincidence persists for arbitrary symmetric $M \in \R_{>0}^{n\times n}$. The answer is \emph{no}: once $\widetilde{M}_{ij}$ takes values both below and above $1$, a three-index cross-ratio can strictly dominate all $2\times 2$ principal minors, breaking \emph{both} equalities at once.
+
+\begin{theorem}[Mixed-regime strict gap and interior maximizer]
+\label{thm:mixed-gap}
+Consider the symmetric entrywise-positive $3 \times 3$ matrix
+\begin{equation}
+  M_{\mathrm{mix}} := \begin{pmatrix} 1 & 2 & 1/2 \\ 2 & 1 & 2 \\ 1/2 & 2 & 1 \end{pmatrix}.
+  \label{eq:Mmix}
+\end{equation}
+Then:
+\begin{enumerate}[nosep,label=(\roman*)]
+  \item Every $2 \times 2$ principal submatrix of $M_{\mathrm{mix}}$ has subdominant ratio $1/3$.
+  \item Its minimum cross-ratio is $\phi(M_{\mathrm{mix}}) = 1/8$, giving the Birkhoff bound $\tanh(\Delta(M_{\mathrm{mix}})/4) = (2\sqrt{2}-1)/(2\sqrt{2}+1) = (9 - 4\sqrt{2})/7 \approx 0.477592$.
+  \item The exact positive-diagonal congruence supremum is
+  \begin{equation}
+    \sup_{D > 0\text{ \rm diag}} r(D M_{\mathrm{mix}} D) = \frac{4 - \sqrt{3}}{4 + \sqrt{3}} = \frac{19 - 8\sqrt{3}}{13} \approx 0.395661,
+    \label{eq:Mmix-sup}
+  \end{equation}
+  attained in the interior of the orbit at $D = \diag(\sqrt{2/3},\,1,\,\sqrt{2/3})$ (and its positive scalar multiples).
+\end{enumerate}
+In particular,
+\begin{equation}
+  \max_{p \neq q} r\bigl((M_{\mathrm{mix}})_{\{p,q\}}\bigr) = \frac{1}{3}
+  \;<\; \sup_{D > 0\text{ \rm diag}} r(D M_{\mathrm{mix}} D) = \frac{4 - \sqrt{3}}{4 + \sqrt{3}}
+  \;<\; \frac{2\sqrt{2} - 1}{2\sqrt{2} + 1} = \tanh\!\left(\frac{\Delta(M_{\mathrm{mix}})}{4}\right).
+  \label{eq:three-way}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Part (i) is immediate: the three $2\times 2$ principal minors are $\begin{psmallmatrix}1 & 2\\ 2 & 1\end{psmallmatrix}$ (twice) and $\begin{psmallmatrix}1 & 1/2\\ 1/2 & 1\end{psmallmatrix}$, each of ratio $|1-2|/(1+2) = (1-1/2)/(1+1/2) = 1/3$. For part (ii), checking all $3^4 = 81$ quadruples shows that the minimum cross-ratio is attained at $(i,j,k,l) = (1,2,3,2)$: $(M_{13} M_{22})/(M_{23} M_{12}) = (\frac{1}{2}\cdot 1)/(2 \cdot 2) = 1/8$, whence $(1 - \sqrt{1/8})/(1 + \sqrt{1/8}) = (2\sqrt{2}-1)/(2\sqrt{2}+1)$.
+
+For part (iii), by scale invariance $r(cT) = r(T)$ we may normalize $D = \diag(a, 1, b)$ with $a, b > 0$, and put $T(a,b) := D M_{\mathrm{mix}} D$ and $s := a^2 + b^2 > 0$. Decompose $T(a,b)$ identically as
+\begin{equation}
+  T(a,b) =
+  \underbrace{\begin{pmatrix} \tfrac{3}{4}a^2 & 2a & \tfrac{3}{4}ab \\ 2a & 1 & 2b \\ \tfrac{3}{4}ab & 2b & \tfrac{3}{4}b^2 \end{pmatrix}}_{S(a,b)}
+  +
+  \underbrace{\frac{1}{4}\begin{pmatrix} a \\ 0 \\ -b \end{pmatrix}\begin{pmatrix} a & 0 & -b \end{pmatrix}}_{P(a,b) \succeq 0}.
+  \label{eq:Mmix-decomp}
+\end{equation}
+Here $P(a,b)$ is rank-$1$ positive semidefinite with eigenvalues $\{s/4, 0, 0\}$. Meanwhile, in the orthonormal basis $u = (a,0,b)^\top/\sqrt{s}$, $e_2 = (0,1,0)^\top$, $v = (b,0,-a)^\top/\sqrt{s}$, the matrix $S(a,b)$ satisfies $S(a,b)v = 0$ and acts on $\operatorname{span}\{u, e_2\}$ as the $2\times 2$ block
+\[
+  B_S(s) := \begin{pmatrix} \tfrac{3}{4}s & 2\sqrt{s} \\ 2\sqrt{s} & 1 \end{pmatrix},
+  \qquad \tr(B_S) = \tfrac{3}{4}s + 1, \quad \det(B_S) = -\tfrac{13}{4}s < 0.
+\]
+Hence the eigenvalues of $S(a,b)$ in descending order are $\lambda_+(s) > 0 = \lambda_2(S) > \lambda_-(s)$, where
+\[
+  \lambda_\pm(s) = \frac{1}{2}\left(\frac{3}{4}s + 1 \pm \sqrt{\left(\frac{3}{4}s + 1\right)^2 + 13 s}\right).
+\]
+Order the eigenvalues of $T(a,b)$ as $\lambda_1(T) > \lambda_2(T) \ge \lambda_3(T)$. Since $P(a,b) \succeq 0$ with $\|P(a,b)\|_{\mathrm{op}} = s/4$, Weyl's monotonicity inequalities \cite[\S4.3]{HornJohnson2013} give
+\[
+  \lambda_1(T) \ge \lambda_+(s) > \frac{3}{4}s, \qquad
+  0 = \lambda_2(S) \le \lambda_2(T) \le \lambda_2(S) + \frac{s}{4} = \frac{s}{4}, \qquad
+  \lambda_3(T) \ge \lambda_-(s).
+\]
+(Note that $\det T(a,b) = -\frac{13}{4}a^2b^2 < 0$ and $\lambda_1(T) > \lambda_2(T) \ge 0$ imply $\lambda_3(T) < 0$.) Therefore:
+\begin{align}
+  \frac{|\lambda_2(T)|}{\lambda_1(T)} &\le \frac{s/4}{3s/4} = \frac{1}{3} < \frac{4 - \sqrt{3}}{4 + \sqrt{3}}, \\
+  \frac{|\lambda_3(T)|}{\lambda_1(T)} &= \frac{-\lambda_3(T)}{\lambda_1(T)} \le \frac{-\lambda_-(s)}{\lambda_+(s)}
+  = \frac{\sqrt{1 + \frac{13 s}{(\frac{3}{4}s + 1)^2}} - 1}{\sqrt{1 + \frac{13 s}{(\frac{3}{4}s + 1)^2}} + 1}.
+\end{align}
+By the identity $(\frac{3}{4}s + 1)^2 - 3s = (\frac{3}{4}s - 1)^2 \ge 0$, we have $\frac{s}{(\frac{3}{4}s+1)^2} \le \frac{1}{3}$ for all $s > 0$, whence $1 + \frac{13s}{(\frac{3}{4}s+1)^2} \le 1 + \frac{13}{3} = \frac{16}{3}$ and
+\[
+  r(T(a,b)) = \max\!\left(\frac{|\lambda_2(T)|}{\lambda_1(T)},\,\frac{|\lambda_3(T)|}{\lambda_1(T)}\right)
+  \le \frac{4/\sqrt{3} - 1}{4/\sqrt{3} + 1} = \frac{4 - \sqrt{3}}{4 + \sqrt{3}}.
+\]
+At $a = b = \sqrt{2/3}$ we have $s = 4/3$, and $w = \sqrt{2/3}(1,0,-1)^\top \in \ker S(a,b)$, so $S$ and $P$ commute and share an eigenbasis; the exact eigenvalues of $T(\sqrt{2/3},\sqrt{2/3})$ are $1 + 4/\sqrt{3}$, $1/3$, and $1 - 4/\sqrt{3}$, attaining $r = (4-\sqrt{3})/(4+\sqrt{3})$. Finally, the strict inequalities in \eqref{eq:three-way} follow from the exact rational bounds $\frac{1}{3} < \frac{39}{100} < \frac{4-\sqrt{3}}{4+\sqrt{3}} < \frac{2}{5} < \frac{47}{100} < \frac{2\sqrt{2}-1}{2\sqrt{2}+1}$ (since $3 < (\frac{244}{139})^2$, $(\frac{12}{7})^2 < 3$, and $(\frac{147}{53})^2 < 8$).
+\end{proof}
+
+Figure~\ref{fig:mixed-gap} illustrates the contour landscape of $r(D M_{\mathrm{mix}} D)$ and the exact three-way separation \eqref{eq:three-way}.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_mixed_regime_gap.pdf}
+  \caption{Mixed-regime breakdown of both pair optimality and Birkhoff saturation for $M_{\mathrm{mix}}$ (Theorem~\ref{thm:mixed-gap}). (a) Contour map of $r(D M_{\mathrm{mix}} D)$ for $D = \diag(a, 1, b)$; the dashed white curve marks the pairwise maximum $1/3$, strictly exceeded throughout a large interior region peaking at $(a,b)=(\sqrt{2/3},\sqrt{2/3})$. (b) Symmetric slice $a=b=s$, showing exact tangency of the Weyl upper bound $-\lambda_-(S)/\lambda_+(S)$ at $s=\sqrt{2/3}$ and the strict gap below $\tanh(\Delta(M_{\mathrm{mix}})/4) \approx 0.4776$.}
+  \label{fig:mixed-gap}
+\end{figure}
+
+\section{Exact Classification of Attainment and Maximizers}
+\label{sec:attainment}
+
+In both pure regimes (Theorems~\ref{thm:subdiag-sup} and \ref{thm:superdiag-sup}), we can now classify \emph{all} matrices $M$ and \emph{all} positive diagonal weights $D > 0$ that attain the orbit supremum for arbitrary $n \ge 2$.
+
+\begin{theorem}[Exact classification of attainment and maximizers]
+\label{thm:attainment}
+Let $M \in \R_{>0}^{n\times n}$ ($n \ge 2$) be symmetric, and suppose $\widetilde{M}$ lies in a non-trivial pure regime: either
+\begin{itemize}[nosep,leftmargin=1.8em]
+  \item \emph{(sub-diagonal)} $\widetilde{M}_{ij} \le 1$ for all $i,j$ with $\kappa := \min_{i\neq j}\widetilde{M}_{ij} \in (0, 1)$, or
+  \item \emph{(super-diagonal)} $\widetilde{M}_{ij} \ge 1$ for all $i,j$ with $\kappa := \max_{i\neq j}\widetilde{M}_{ij} \in (1, \infty)$.
+\end{itemize}
+Then a strictly positive diagonal matrix $D = \diag(d_1,\dots,d_n)$ attains the orbit supremum
+\begin{equation}
+  r(D M D) = \frac{|1 - \kappa|}{1 + \kappa}
+  \label{eq:attain-eq}
+\end{equation}
+if and only if both of the following conditions hold:
+\begin{enumerate}[nosep,label=(\roman*)]
+  \item \emph{(Rank-$2$ two-block structure)} There exists a partition $\{1,\dots,n\} = A \sqcup B$ into two nonempty subsets $A, B$ such that
+  \begin{equation}
+    \widetilde{M}_{ij} = \begin{cases} 1 & \text{if } (i,j) \in (A \times A) \cup (B \times B), \\ \kappa & \text{if } (i,j) \in (A \times B) \cup (B \times A); \end{cases}
+    \label{eq:two-block}
+  \end{equation}
+  \item \emph{(Block balance)} The diagonal weights satisfy
+  \begin{equation}
+    \sum_{i \in A} d_i^2 M_{ii} = \sum_{j \in B} d_j^2 M_{jj}.
+    \label{eq:block-balance}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Replacing $d_i$ by $\tilde{d}_i := d_i \sqrt{M_{ii}} > 0$ replaces $D M D$ by $\widetilde{D}\widetilde{M}\widetilde{D}$ with $\tilde{d}_i^2 = d_i^2 M_{ii}$, so without loss of generality $M = \widetilde{M}$ ($M_{ii} = 1$) and $T = D M D$. Put $\mu := \min(\kappa, \kappa^{-1}) \in (0, 1)$, so that $\phi(M) = \mu^2 < 1$ and $|1 - \kappa|/(1 + \kappa) = (1 - \mu)/(1 + \mu) > 0$.
+
+\emph{Sufficiency.} Suppose (i) and (ii) hold, and set $W_A := \sum_{i\in A} d_i^2$ and $W_B := \sum_{j\in B} d_j^2$. Define unit vectors $u_A, u_B \in \R^n$ supported on $A$ and $B$ by $(u_A)_i = d_i / \sqrt{W_A}$ ($i\in A$) and $(u_B)_j = d_j / \sqrt{W_B}$ ($j\in B$). Then $T = D M D$ maps $\operatorname{span}\{u_A, u_B\}^\perp$ to $0$ and acts on the orthonormal basis $\{u_A, u_B\}$ as the $2\times 2$ matrix
+\[
+  H := \begin{pmatrix} W_A & \kappa\sqrt{W_A W_B} \\ \kappa\sqrt{W_A W_B} & W_B \end{pmatrix}.
+\]
+Under block balance $W_A = W_B =: W$, the eigenvalues of $H$ are $W(1 + \kappa)$ and $W(1 - \kappa)$ (while all other eigenvalues of $T$ are $0$), giving $r(T) = |1 - \kappa|/(1 + \kappa)$.
+
+\emph{Necessity.} Suppose $r(T) = (1 - \mu)/(1 + \mu)$ at some $D > 0$. Let $(\rho, \Omega)$ be the Perron eigenpair of $T$ ($\Omega > 0$), let $P_{ab} = T_{ab}\Omega_b / (\rho\Omega_a)$ be its Perron-similar stochastic matrix, and let $T u = \lambda u$ with $u \in \R^n \setminus \{0\}$, $u \perp \Omega$, and $|\lambda|/\rho = (1 - \mu)/(1 + \mu)$. Put $v_a := u_a / \Omega_a \in \R$; then $P v = (\lambda/\rho) v$, and $\osc(v) = v_{\max} - v_{\min} > 0$. Choose $i \in \arg\max v$ and $j \in \arg\min v$. Because every inequality in the chain \eqref{eq:osc-contraction} and Lemma~\ref{lem:hopf-master} must hold with equality:
+\begin{enumerate}[nosep,label=(\alph*)]
+  \item $S_{ij} = (1 - \mu)/(1 + \mu) > 0$, so both $K_+ = \{k : P_{ik} \ge P_{jk}\}$ and $K_- = \{l : P_{il} < P_{jl}\}$ are nonempty.
+  \item By Lemma~\ref{lem:hopf-master} (since $\phi = \mu^2 < 1$), we have $A + B = 1$ (so $1 - A = B$ and $1 - B = A$) and $B(1 - A) = \mu^2 A(1 - B)$.
+  \item Because $B(1-A) - \mu^2 A(1-B) = \sum_{k\in K_+}\sum_{l\in K_-}(P_{jk}P_{il} - \mu^2 P_{ik}P_{jl}) = 0$ with every summand nonnegative, we have $(M_{jk} M_{il})/(M_{ik} M_{jl}) = (P_{jk} P_{il})/(P_{ik} P_{jl}) = \mu^2$ for \emph{every} $k \in K_+$ and $l \in K_-$.
+\end{enumerate}
+Now treat the two pure regimes in parallel:
+\begin{itemize}[nosep,leftmargin=1.5em]
+  \item \emph{Sub-diagonal ($\kappa = \mu < 1$, all $M_{ab} \in [\mu, 1]$):} Equality $M_{jk}M_{il}/(M_{ik}M_{jl}) = \mu^2$ forces $M_{ik} = M_{jl} = 1$ and $M_{jk} = M_{il} = \mu$ for all $k \in K_+, l \in K_-$. Put $\gamma := (d_i \Omega_j)/(d_j \Omega_i) > 0$. Then for every $k \in K_+$ and $l \in K_-$,
+  \[
+    \frac{P_{ik}}{P_{jk}} = \frac{M_{ik}}{M_{jk}}\gamma = \frac{\gamma}{\mu}, \qquad
+    \frac{P_{jl}}{P_{il}} = \frac{M_{jl}}{M_{il}}\gamma^{-1} = \frac{1}{\mu\gamma}.
+  \]
+  Summing over $k \in K_+$ gives $A = (\gamma/\mu) B$, while summing over $l \in K_-$ gives $1 - B = (1/(\mu\gamma))(1 - A)$. Substituting $1 - A = B$ and $1 - B = A$ yields $B = \mu\gamma^{-1} A = \mu\gamma A$. Since $A > 0$ and $\mu > 0$, this forces $\gamma^2 = 1$, hence $\gamma = 1$. Therefore $P_{ik}/P_{jk} = \mu^{-1} > 1$ \emph{strictly} for every $k \in K_+$, and $P_{jl}/P_{il} = \mu^{-1} > 1$ \emph{strictly} for every $l \in K_-$. Thus every weight $p_k > 0$ on $K_+$ and $q_l > 0$ on $K_-$ in \eqref{eq:osc-contraction} is strictly positive! Equality in \eqref{eq:osc-contraction} therefore forces $v_k - v_l$ to have the same maximal value $\pm(v_{\max} - v_{\min})$ for every $(k,l) \in K_+ \times K_-$. Since $i \in K_+$ (as $M_{ii} = 1$ and $M_{il} = \mu < 1$ for $l \in K_-$) has $v_i = v_{\max}$ and $j \in K_-$ has $v_j = v_{\min}$, we conclude $v_k = v_{\max}$ for every $k \in K_+$ and $v_l = v_{\min}$ for every $l \in K_-$. Repeating step (c) for every pair $(i', j') \in K_+ \times K_-$ proves $M_{i'k} = 1$, $M_{j'l} = 1$, and $M_{i'l} = \mu$ for all $i', k \in K_+$ and $j', l \in K_-$. This establishes \eqref{eq:two-block} with $A = K_+$ and $B = K_-$.
+  \item \emph{Super-diagonal ($\kappa = \mu^{-1} > 1$, all $M_{ab} \in [1, \kappa]$):} Equality $M_{jk}M_{il}/(M_{ik}M_{jl}) = \kappa^{-2}$ forces $M_{jk} = M_{il} = 1$ and $M_{ik} = M_{jl} = \kappa$ for all $k \in K_+, l \in K_-$. With the same $\gamma := (d_i\Omega_j)/(d_j\Omega_i) > 0$, we obtain $P_{ik}/P_{jk} = \kappa\gamma$ on $K_+$ and $P_{jl}/P_{il} = \kappa\gamma^{-1}$ on $K_-$, so $A + B = 1$ again forces $\gamma = 1$ and strict positivity $P_{ik} > P_{jk}$ ($k \in K_+$) and $P_{jl} > P_{il}$ ($l \in K_-$). Here $M_{ii} = 1$ implies $i \in K_-$ and $M_{jj} = 1$ implies $j \in K_+$, so equality in \eqref{eq:osc-contraction} forces $v_l = v_{\max}$ on all of $K_-$ and $v_k = v_{\min}$ on all of $K_+$ (corresponding to the negative eigenvalue $\lambda/\rho = -(1-\mu)/(1+\mu)$). Repeating step (c) for every $(i',j') \in K_- \times K_+$ establishes \eqref{eq:two-block} with $A = K_-$ and $B = K_+$.
+\end{itemize}
+Finally, with \eqref{eq:two-block} established, $T$ has the exact $2\times 2$ nonzero spectrum of $H$ above, whose eigenvalues are $\frac{1}{2}(W_A + W_B \pm \sqrt{(W_A + W_B)^2 - 4(1-\kappa^2)W_A W_B})$. A direct calculation shows that $|1 - \kappa|/(1 + \kappa)$ is attained if and only if $(W_A + W_B)^2 = 4 W_A W_B$, i.e., $(W_A - W_B)^2 = 0$, proving \eqref{eq:block-balance}.
+\end{proof}
+
+\begin{corollary}[Strict non-attainment for non-degenerate kernels]
+\label{cor:non-attainment}
+Under the hypotheses of Theorem~\ref{thm:attainment}, if $\rank(M) \ge 3$ (in particular, if $M$ is positive definite with $n \ge 3$, or if $M = K_\beta^{(L)}$ with $L \ge 2$ and $\beta > 0$), then
+\begin{equation}
+  r(D M D) < \frac{|1 - \kappa|}{1 + \kappa} \qquad \text{strictly for every positive diagonal } D > 0.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Any matrix satisfying \eqref{eq:two-block} has at most two distinct rows and therefore has rank at most $2$.
+\end{proof}
+
+Note that Theorem~\ref{thm:attainment} also shows that attainment \emph{does} occur for $n \ge 3$ on degenerate rank-$2$ matrices (e.g., $M = \begin{psmallmatrix}1 & 1 & \mu\\ 1 & 1 & \mu\\ \mu & \mu & 1\end{psmallmatrix}$ at $D = \diag(1/\sqrt{2}, 1/\sqrt{2}, 1)$), while explaining rigorously why every full-rank kernel of size $n \ge 3$ approaches its supremum only asymptotically as weights concentrate onto an extremal pair.
+
+\section{The Ising Fusion Bound, No-Go Wall, and Exact Domain-Wall Asymptotics}
+\label{sec:ising}
+
+We now specialize to the transfer kernel of $L \ge 1$ decoupled Ising bonds at coupling $\beta \in \R$. For $\sigma, \tau \in \{0,1\}^L$, let $s(\sigma_j, \tau_j) := +1$ if $\sigma_j = \tau_j$ and $-1$ otherwise, and define
+\begin{equation}
+  K_\beta^{(L)}(\sigma, \tau) := \exp\!\left(\beta \sum_{j=1}^L s(\sigma_j, \tau_j)\right).
+  \label{eq:ising-kernel}
+\end{equation}
+Write $\sigma_+ := (0,\dots,0)$ and $\sigma_- := (1,\dots,1)$ for the two antipodal ferromagnetic configurations, and let $B(a) := \begin{psmallmatrix}e^a & e^{-a}\\ e^{-a} & e^a\end{psmallmatrix}$ be the single-bond transfer matrix at coupling $a \in \R$.
+
+\begin{lemma}[Single Ising bond]
+\label{lem:one-bond}
+For every $a \in \R$, $B(a)$ has eigenvectors $(1,1)^\top$ and $(1,-1)^\top$ with eigenvalues $2\cosh a$ and $2\sinh a$. Its subdominant spectral ratio is $r(B(a)) = |\tanh a|$; in particular, $r(B(a)) = \tanh a$ for $a \ge 0$.
+\end{lemma}
+
+\begin{proof}
+Direct multiplication gives $B(a)(1,1)^\top = (e^a + e^{-a})(1,1)^\top$ and $B(a)(1,-1)^\top = (e^a - e^{-a})(1,-1)^\top$. Since $2\cosh a > |2\sinh a| \ge 0$, the Perron root is $2\cosh a$ and $r(B(a)) = |2\sinh a|/(2\cosh a) = |\tanh a|$.
+\end{proof}
+
+\begin{theorem}[Antipodal fusion identity]
+\label{thm:fusion-id}
+For every $\beta \in \R$ and every $L \ge 1$, the $2 \times 2$ principal submatrix of $K_\beta^{(L)}$ on the antipodal pair $\{\sigma_+, \sigma_-\}$ equals a single Ising bond of coupling $\beta L$:
+\begin{equation}
+  \begin{pmatrix}
+    K_\beta^{(L)}(\sigma_+, \sigma_+) & K_\beta^{(L)}(\sigma_+, \sigma_-) \\
+    K_\beta^{(L)}(\sigma_-, \sigma_+) & K_\beta^{(L)}(\sigma_-, \sigma_-)
+  \end{pmatrix}
+  = B(\beta L).
+  \label{eq:fusion-id}
+\end{equation}
+Consequently, for $\beta \ge 0$, this principal block has subdominant ratio $\tanh(\beta L)$ (and $|\tanh(\beta L)|$ for $\beta < 0$).
+\end{theorem}
+
+\begin{proof}
+The configuration $\sigma_+$ agrees with itself at all $L$ sites, so $\sum_{j=1}^L s((\sigma_+)_j, (\sigma_+)_j) = +L$ and $K_\beta^{(L)}(\sigma_+,\sigma_+) = e^{\beta L}$; identically $K_\beta^{(L)}(\sigma_-,\sigma_-) = e^{\beta L}$. Conversely, $\sigma_+$ and $\sigma_-$ disagree at all $L$ sites, giving $\sum_{j=1}^L s((\sigma_+)_j, (\sigma_-)_j) = -L$ and $K_\beta^{(L)}(\sigma_+,\sigma_-) = K_\beta^{(L)}(\sigma_-,\sigma_+) = e^{-\beta L}$. Comparing with $B(\beta L)$ and applying Lemma~\ref{lem:one-bond} yields the claim.
+\end{proof}
+
+Normalizing $K_\beta^{(L)}$ to unit diagonal gives $\widetilde{K}_\beta^{(L)}(\sigma,\tau) = e^{-\beta L} K_\beta^{(L)}(\sigma,\tau) = e^{-2\beta h(\sigma,\tau)}$, where $h(\sigma,\tau) \in \{0,\dots,L\}$ is the Hamming distance. For $\beta > 0$, we have $\widetilde{K}_\beta^{(L)} = \widetilde{K}_\beta^{(1)\,\otimes L} \succ 0$ (hence $\widetilde{K}_\beta^{(L)}(\sigma,\tau) \le 1$ and $\rank K_\beta^{(L)} = 2^L$), with unique minimum off-diagonal entry $\mu = e^{-2\beta L}$ attained on antipodal pairs (in particular $\{\sigma_+,\sigma_-\}$). Theorems~\ref{thm:subdiag-sup} and Corollary~\ref{cor:non-attainment} therefore give the exact orbit supremum and strict non-attainment simultaneously:
+
+\begin{theorem}[Fusion bound and obstruction to volume-uniformity]
+\label{thm:no-uniform}
+For every $\beta > 0$ and every $L \ge 1$,
+\begin{equation}
+  \sup_{D > 0\text{ \rm diag}} r\!\left(D K_\beta^{(L)} D\right) = \frac{1 - e^{-2\beta L}}{1 + e^{-2\beta L}} = \tanh(\beta L),
+  \label{eq:ising-sup}
+\end{equation}
+with $r(D K_\beta^{(L)} D) < \tanh(\beta L)$ strictly for every $D > 0$ whenever $L \ge 2$. Moreover, for every $\beta > 0$ and every $\rho < 1$, there exist an explicit $L \ge 1$ and a strictly positive concentration diagonal $D_\varepsilon$ (Proposition~\ref{prop:conc} on $\{\sigma_+,\sigma_-\}$) such that
+\begin{equation}
+  r\!\left(D_\varepsilon K_\beta^{(L)} D_\varepsilon\right) \ge \frac{1 - e^{-2\beta L}}{1 + e^{-2\beta L} + 2^L \varepsilon} > \rho.
+  \label{eq:ising-witness}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Equation \eqref{eq:ising-sup} and strict non-attainment for $L \ge 2$ follow directly from Theorem~\ref{thm:subdiag-sup} and Corollary~\ref{cor:non-attainment} applied to $\widetilde{K}_\beta^{(L)}$. Since $\tanh(\beta L) = 1 - 2/(e^{2\beta L} + 1) \to 1$ as $L \to \infty$ for fixed $\beta > 0$, choose $L$ with $\tanh(\beta L) > \rho$; then \eqref{eq:subdiag-eps} with $n = 2^L$ and $\mu = e^{-2\beta L}$ produces an explicit $\varepsilon \in (0, 1]$ satisfying \eqref{eq:ising-witness}.
+\end{proof}
+
+\begin{corollary}[No-go wall for congruence-invariant gap bounds]
+\label{cor:nogo}
+Fix $\beta > 0$. Let $\Phi$ be any real-valued functional on symmetric positive matrices that is invariant under positive-diagonal congruence ($\Phi(D M D) = \Phi(M)$ for all $D > 0$ diagonal). If $\Phi$ satisfies an $L$-independent upper bound $\Phi(K_\beta^{(L)}) \le \rho < 1$ for all $L \ge 1$, then $\Phi$ cannot satisfy $r(T) \le \Phi(T)$ across all $L \ge 1$ and all $T$ in the positive-diagonal orbit of $K_\beta^{(L)}$. Equivalently, any proof of an $L$-uniform bound $r(D_L K_\beta^{(L)} D_L) \le \rho < 1$ along a restricted physical family of site weights $\{D_L\}_{L\ge 1}$ must depend on a congruence-variant property of $D_L$.
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm:no-uniform}, for any $\rho < 1$ there exist $L \ge 1$ and $D_\varepsilon > 0$ with $r(D_\varepsilon K_\beta^{(L)} D_\varepsilon) > \rho \ge \Phi(K_\beta^{(L)}) = \Phi(D_\varepsilon K_\beta^{(L)} D_\varepsilon)$.
+\end{proof}
+
+Figure~\ref{fig:fusion-orbit} displays both the fusion wall $\tanh(\beta L) \to 1$ and the invariance of $\Delta(DMD)$ versus the variation of $r(DMD)$ along a $2\times 2$ congruence orbit.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_fusion_and_orbit.pdf}
+  \caption{(a) Antipodal fusion on the $L$-site Ising kernel (Theorem~\ref{thm:no-uniform}): while the unfused kernel has $L$-independent ratio $\tanh(\beta)$ (dashed), positive-diagonal weights push $r(D K_\beta^{(L)} D)$ arbitrarily close to $\tanh(\beta L) \to 1$ (solid). (b) Positive-diagonal orbit $D = \diag(1, d)$ on $\begin{psmallmatrix}1 & \mu\\ \mu & 1\end{psmallmatrix}$: $\Delta(DMD)$ is constant across all $d > 0$, whereas $r(DMD)$ peaks at the unique balanced point $d = 1$ (Theorem~\ref{thm:attainment}).}
+  \label{fig:fusion-orbit}
+\end{figure}
+
+To see intuitively why concentration onto a \emph{pair} maximizes $r$ in the sub-diagonal regime, consider uniform concentration onto an exchangeable cluster of $m \ge 2$ equally correlated configurations:
+
+\begin{proposition}[Exchangeable cluster monotonicity]
+\label{prop:exchangeable}
+For $0 < \mu < 1$ and $m \ge 2$, the exchangeable matrix $E_m := \mu J_m + (1 - \mu) I_m$ has eigenvalues $1 + (m - 1)\mu$ (simple, on $\mathbf{1}$) and $1 - \mu$ (multiplicity $m - 1$, on $\mathbf{1}^\perp$). Its subdominant ratio is
+\begin{equation}
+  r(E_m) = \frac{1 - \mu}{1 + (m - 1)\mu},
+\end{equation}
+which is strictly decreasing in $m \ge 2$ and attains its maximum $(1 - \mu)/(1 + \mu)$ uniquely at $m = 2$.
+\end{proposition}
+
+\begin{proof}
+Direct check: $E_m \mathbf{1} = (1 + (m-1)\mu)\mathbf{1}$, and for $\sum_{i=1}^m x_i = 0$ we have $(E_m x)_i = \mu\sum_j x_j + (1-\mu)x_i = (1-\mu)x_i$. These eigenspaces have dimensions $1$ and $m - 1$, exhausting $\R^m$. Since $1 - \mu > 0$ and $1 + (m-1)\mu$ is strictly increasing in $m$, $r(E_m)$ is strictly decreasing in $m$.
+\end{proof}
+
+\begin{remark}[Why naive rank-$1$ Weyl splitting fails]
+\label{rem:weyl-fail}
+Writing $\widetilde{M} = \mu J_n + (1-\mu)N$ with $N_{ii} = 1$ and $N_{ij} \in [0, 1]$ decomposes $T = D \widetilde{M} D = \mu d d^\top + (1-\mu) D N D$ into a rank-$1$ positive-semidefinite term plus an entrywise-nonnegative term. For positive definite $\widetilde{M}$, the inequality $r(T) \le (1-\mu)/(1+\mu)$ is equivalent to $\lambda_0 - \lambda_1 \ge \mu(\lambda_0 + \lambda_1)$. Bounding $\lambda_1(T) \le (1-\mu)\rho(DND)$ by Weyl's inequality and lower-bounding $\lambda_0(T)$ by testing the Perron vector $u$ of $DND$ reduces the sufficient condition to $\sum_{i\neq j}(1 + \mu - 2\widetilde{M}_{ij}) v_i v_j \ge (1-\mu)\sum_i v_i^2$, where $v_i := d_i u_i > 0$. Whenever every off-diagonal entry satisfies $\widetilde{M}_{ij} > (1+\mu)/2$ on the dominant support of $v$ (for example, $E_m$ with $m \ge 3$ and an isolated perturbation or $\widetilde{M}_{ij} \in (\frac{1+\mu}{2}, 1)$ outside a single pair), the left-hand side becomes negative while the right-hand side is positive, so the naive Perron-vector test fails even though Theorem~\ref{thm:subdiag-sup} holds. Projective geometry (Theorem~\ref{thm:hopf-dobrushin}) bypasses this misalignment between the Perron vectors of $T$ and $DND$.
+\end{remark}
+
+\subsection{Exact domain-wall deficit law under physical ferromagnetic weights}
+
+Finally, we determine the exact rate at which a \emph{physical} nearest-neighbour ferromagnetic site weight $w_\gamma(\sigma) = \exp\!\bigl(\gamma \sum_{e \in E_{\mathrm{bc}}} s_e(\sigma)\bigr)$ drives $r(D_\gamma K_\beta^{(L)} D_\gamma)$ to the fusion bound $\tanh(\beta L)$ as the transverse ferromagnetic coupling $\gamma \to \infty$. Here $E_{\mathrm{open}} = \{(j, j+1) : 1 \le j \le L - 1\}$ on the open chain ($L \ge 2$) and $E_{\mathrm{per}} = E_{\mathrm{open}} \cup \{(L, 1)\}$ on the periodic ring ($L \ge 3$), and $D_\gamma = \diag(\sqrt{w_\gamma(\sigma)})$.
+
+\begin{theorem}[Exact domain-wall deficit asymptotics]
+\label{thm:domain-wall}
+Fix $\beta > 0$ and set $\mu := e^{-2\beta L} \in (0, 1)$. For the nearest-neighbour ferromagnetic weight $D_\gamma = \diag(\sqrt{w_\gamma})$ on the $L$-site Ising kernel $K_\beta^{(L)}$:
+\begin{enumerate}[nosep,label=(\roman*)]
+  \item \emph{(Open chain, $L \ge 2$)} As $\gamma \to \infty$,
+  \begin{equation}
+    \tanh(\beta L) - r\!\left(D_\gamma K_\beta^{(L)} D_\gamma\right)
+    = C_{\mathrm{open}}(\beta, L)\, e^{-2\gamma} + O(e^{-4\gamma}),
+    \label{eq:dw-open}
+  \end{equation}
+  where the leading coefficient is strictly positive and given in exact closed form by
+  \begin{align}
+    C_{\mathrm{open}}(\beta, L)
+    &:= \frac{4\mu}{(1 + \mu)^2 (1 - \mu^2)} \sum_{k=1}^{L-1} \bigl(1 - e^{-4\beta k}\bigr)\bigl(1 - e^{-4\beta(L - k)}\bigr) \label{eq:Copen-sum} \\
+    &= \frac{4\mu}{(1 + \mu)^2 (1 - \mu^2)}\left[(L - 1)(1 + \mu^2) - 2\,\frac{e^{-4\beta} - \mu^2}{1 - e^{-4\beta}}\right] > 0. \label{eq:Copen-closed}
+  \end{align}
+  \item \emph{(Periodic ring, $L \ge 3$)} Topological conservation of parity forbids single domain walls, doubling the decay exponent: as $\gamma \to \infty$,
+  \begin{equation}
+    \tanh(\beta L) - r\bigl(D_\gamma K_\beta^{(L)} D_\gamma\bigr)
+    = C_{\mathrm{per}}(\beta, L)\, e^{-4\gamma} + O(e^{-8\gamma}),
+    \quad C_{\mathrm{per}}(\beta, L) := \tfrac{L}{2}\, C_{\mathrm{open}}(\beta, L) > 0.
+    \label{eq:dw-per}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Rescaling $D_\gamma$ by the ground-state weight $\exp(-\tfrac{1}{2}\gamma |E_{\mathrm{bc}}|)$ and $K_\beta^{(L)}$ by $e^{-\beta L}$ leaves $r(T_\gamma)$ unchanged and gives $T_\gamma = \widetilde{D}_\gamma \widetilde{K}_\beta^{(L)} \widetilde{D}_\gamma$, where $(\widetilde{D}_\gamma)_{\sigma\sigma} = e^{-\gamma W(\sigma)}$ and $W(\sigma) \in \N$ is the number of domain walls (disagreeing nearest-neighbour bonds) of $\sigma$. Thus $W(\sigma) = 0$ if and only if $\sigma \in \{\sigma_+, \sigma_-\}$. Because $\widetilde{K}_\beta^{(L)} \succ 0$, Theorem~\ref{thm:definiteness} implies $T_\gamma \succ 0$, so all eigenvalues of $T_\gamma$ are strictly positive.
+
+Both $\widetilde{K}_\beta^{(L)}$ and $\widetilde{D}_\gamma$ commute with global spin flip $\sigma \mapsto \bar{\sigma}$ ($\bar{\sigma}_j = 1 - \sigma_j$), which has no fixed points on $\{0,1\}^L$. Decomposing $\R^{2^L} = \mathcal{H}_+ \oplus \mathcal{H}_-$ into even ($f(\bar{\sigma}) = f(\sigma)$) and odd ($f(\bar{\sigma}) = -f(\sigma)$) subspaces block-diagonalizes $T_\gamma = H_+(\epsilon) \oplus H_-(\epsilon)$ into two $2^{L-1} \times 2^{L-1}$ positive-definite symmetric matrices. Set $\epsilon := e^{-\gamma}$ for the open chain (minimal excited states have $W = 1$) and $\epsilon := e^{-2\gamma}$ for the periodic ring (since $W(\sigma)$ is always even on a cycle, minimal excited states have $W = 2$, and all higher excited states have $W \ge 4$, carrying weight $\le \epsilon^2$).
+
+Choose the orthonormal basis of $\mathcal{H}_\pm$ starting with $e_\pm := \frac{1}{\sqrt{2}}(e_{\sigma_+} \pm e_{\sigma_-})$, followed by the minimal-wall spin-flip pairs $u_m^\pm := \frac{1}{\sqrt{2}}(e_{\tau_m} \pm e_{\bar{\tau}_m})$, and finally all higher-wall pairs (which carry weight $O(\epsilon^2)$). In this basis,
+\begin{equation}
+  H_\pm(\epsilon) = \begin{pmatrix} a_\pm & \epsilon\, v_\pm(\epsilon)^\top \\ \epsilon\, v_\pm(\epsilon) & \epsilon^2 B_\pm(\epsilon) \end{pmatrix},
+  \qquad a_+ := 1 + \mu, \quad a_- := 1 - \mu > 0,
+  \label{eq:Hpm-block}
+\end{equation}
+where the first-layer coupling vector $v_\pm(\epsilon) = v_\pm^{(0)} + O(\epsilon)$ has leading entries supported on the minimal-wall states: for each minimal-wall pair $\{\tau, \bar{\tau}\}$ with $h(\sigma_+, \tau) = k$ and $h(\sigma_-, \tau) = L - k$, putting $a_k := e^{-2\beta(L-k)}$ and $b_k := e^{-2\beta k}$ gives
+\[
+  (v_+^{(0)})_{\{\tau,\bar{\tau}\}} = a_k + b_k, \qquad (v_-^{(0)})_{\{\tau,\bar{\tau}\}} = \pm(a_k - b_k),
+\]
+and every entry of $B_\pm(\epsilon)$ is bounded in magnitude by $2$, so $\|B_\pm(\epsilon)\|_{\mathrm{op}} \le 2^L$ uniformly for $\epsilon \in (0, 1]$.
+
+By the Rayleigh quotient on $e_\pm$, the top eigenvalue satisfies $\lambda_1(H_\pm(\epsilon)) \ge a_\pm$. By Cauchy interlacing \cite[\S4.3]{HornJohnson2013}, every other eigenvalue of $H_\pm(\epsilon)$ is bounded above by $\lambda_{\max}(\epsilon^2 B_\pm(\epsilon)) \le 2^L \epsilon^2$. Consequently, for all $\epsilon$ with $2^L \epsilon^2 < \frac{1}{2}(1 - \mu)$:
+\begin{enumerate}[nosep,label=(\alph*)]
+  \item $\rho(T_\gamma) = \lambda_1(H_+(\epsilon))$ and the subdominant eigenvalue of $T_\gamma$ is \emph{precisely} $\lambda_1(H_-(\epsilon)) \ge 1 - \mu > 2^L\epsilon^2$;
+  \item $\lambda_\pm := \lambda_1(H_\pm(\epsilon))$ strictly exceeds the spectrum of $\epsilon^2 B_\pm(\epsilon)$, so the exact block Schur complement determinant identity yields
+  \begin{equation}
+    \lambda_\pm = a_\pm + \epsilon^2\, v_\pm(\epsilon)^\top \bigl(\lambda_\pm I - \epsilon^2 B_\pm(\epsilon)\bigr)^{-1} v_\pm(\epsilon).
+    \label{eq:schur-exact}
+  \end{equation}
+\end{enumerate}
+Since $\|(\lambda_\pm I - \epsilon^2 B_\pm)^{-1} - \lambda_\pm^{-1} I\|_{\mathrm{op}} \le \frac{\epsilon^2 \|B_\pm\|}{\lambda_\pm(\lambda_\pm - \epsilon^2\|B_\pm\|)} = O(\epsilon^2)$, and higher-wall components contribute $O(\epsilon^2)$ to $\|v_\pm(\epsilon)\|^2 = \|v_\pm^{(0)}\|^2 + O(\epsilon^2)$, \eqref{eq:schur-exact} yields
+\[
+  \lambda_\pm = a_\pm + \frac{\|v_\pm^{(0)}\|^2}{a_\pm}\,\epsilon^2 + O(\epsilon^4).
+\]
+Forming the ratio $\lambda_- / \lambda_+$ gives
+\[
+  \frac{\lambda_-}{\lambda_+} - \frac{1 - \mu}{1 + \mu}
+  = \frac{\epsilon^2}{(1 + \mu)^2}\left[\frac{1 + \mu}{1 - \mu}\|v_-^{(0)}\|^2 - \frac{1 - \mu}{1 + \mu}\|v_+^{(0)}\|^2\right] + O(\epsilon^4).
+\]
+Because $a_k b_k = e^{-2\beta(L-k)} e^{-2\beta k} = e^{-2\beta L} = \mu$ for every $k \in \{1,\dots,L-1\}$, each minimal-wall pair $\{\tau, \bar{\tau}\}$ contributes the exact algebraic identity
+\begin{align}
+  \frac{1 + \mu}{1 - \mu}(a_k - b_k)^2 - \frac{1 - \mu}{1 + \mu}(a_k + b_k)^2
+  &= \frac{(1+\mu)^2(a_k^2 + b_k^2 - 2\mu) - (1-\mu)^2(a_k^2 + b_k^2 + 2\mu)}{1 - \mu^2} \nonumber \\
+  &= -\frac{4\mu}{1 - \mu^2}(1 + \mu^2 - a_k^2 - b_k^2) \nonumber \\
+  &= -\frac{4\mu}{1 - \mu^2}(1 - a_k^2)(1 - b_k^2) < 0,
+  \label{eq:dw-factor}
+\end{align}
+using $a_k^2 b_k^2 = \mu^2$. For the open chain, the $2(L-1)$ single-wall configurations are $(0^k 1^{L-k})$ and $(1^k 0^{L-k})$ for $k = 1,\dots,L-1$, forming exactly one spin-flip pair for each $k \in \{1,\dots,L-1\}$; summing \eqref{eq:dw-factor} yields \eqref{eq:dw-open}--\eqref{eq:Copen-closed} (where the geometric sum evaluates $\sum_{k=1}^{L-1} e^{-4\beta k} = (e^{-4\beta} - \mu^2)/(1 - e^{-4\beta})$). For the periodic ring ($L \ge 3$), every $2$-domain-wall configuration consists of a contiguous cyclic arc of $k \in \{1,\dots,L-1\}$ ones and $L - k$ zeros; there are $L$ cyclic shifts for each $k$, and spin flip maps $k$-arcs bijectively onto $(L-k)$-arcs. Summing over all $L(L-1)/2$ spin-flip pairs multiplies the symmetric sum $\sum_{k=1}^{L-1}(1 - e^{-4\beta k})(1 - e^{-4\beta(L-k)})$ by $L/2$, proving \eqref{eq:dw-per}.
+\end{proof}
+
+Figure~\ref{fig:domain-wall} confirms both the open-chain $e^{-2\gamma}$ law and the periodic-ring $e^{-4\gamma}$ law against exact diagonalization for $L \in \{2,3,4,5\}$; at $\gamma = 6$ (open) and $\gamma = 4$ (periodic), the numerical deficit divided by the predicted leading term agrees with $1$ to better than $2 \times 10^{-5}$.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_domain_wall_asymptotics.pdf}
+  \caption{Exact domain-wall deficit asymptotics (Theorem~\ref{thm:domain-wall}) at $\beta = 0.4$. Solid lines show the exact closed-form leading laws $C_{\mathrm{open}}(\beta,L)e^{-2\gamma}$ (open chain, panel~(a)) and $C_{\mathrm{per}}(\beta,L)e^{-4\gamma}$ (periodic ring, panel~(b)); markers show exact eigenvalues of $D_\gamma K_\beta^{(L)} D_\gamma$.}
+  \label{fig:domain-wall}
+\end{figure}
+
+\section{Machine Verification in Standalone Lean~4.36.0 and Exact Symbolic Checks}
+\label{sec:formal}
+
+All core algebraic, finite-sum, and unconditional Hopf--Dobrushin spectral theorems in this paper have been machine-checked in standalone zero-Mathlib Lean~4.36.0 (\texttt{CongruenceRigidity.lean} and \texttt{AuditAxioms.lean} in \texttt{lean/}) and cross-checked by an AST-audited zero-float SymPy test suite (\texttt{verify\_zero\_float.py} and \texttt{test\_verification.py}), archived under the MIT license at
+\begin{center}
+  \url{https://github.com/lluiseriksson/congruence-rigidity-fusion-bound-v2} \quad (release \texttt{v1.0.0}).
+\end{center}
+Unlike conditional formalizations that leave the Birkhoff contraction inequality or Perron row-sum bounds as unproved hypotheses, our Lean~4.36.0 development works over an arbitrary linearly ordered field \texttt{K} (via Lean~4.36.0 core \texttt{Field} and \texttt{OrderedRing}, constructively inhabited by \texttt{Rat}) and proves both \texttt{hopf\_eigenpair\_bound} and \texttt{perron\_upper\_of\_rowSum} unconditionally from first principles.
+
+\begin{table}[t]
+  \centering
+  \footnotesize
+  \begin{tabularx}{\textwidth}{@{}p{2.25cm} >{\raggedright\arraybackslash\ttfamily}p{6.6cm} X@{}}
+    \toprule
+    Paper result & \normalfont\textbf{Lean~4.36.0 theorem(s)} & \textbf{Verified scope} \\
+    \midrule
+    Lemma~\ref{lem:quad-congr} & quadForm\_congr & Arbitrary field $K$, $n \in \N$ \\
+    Theorem~\ref{thm:definiteness} & posDef\_congr\_iff, negDef\_congr\_iff & Ordered field $K$, $d_i \neq 0$ \\
+    Lemma~\ref{lem:delta-inv} & crossRatio\_congr & Arbitrary field $K$, $d_i, M_{ab} \neq 0$ \\
+    Lemma~\ref{lem:hopf-master} & hopf\_algebraic\_master, hopf\_dobrushin\_bound\_mu & Unconditional, $\phi = \mu^2$ \\
+    Theorem~\ref{thm:hopf-dobrushin} & stochastic\_oscillation\_contraction, hopf\_eigenpair\_bound & Unconditional eigenpair bound (no \texttt{hBirkhoff}) \\
+    Proposition~\ref{prop:conc} & concentrate\_block\_eq, concentrate\_off\_le & Full $2\times 2$ block + off-block decay \\
+    Theorem~\ref{thm:subdiag-sup} & perron\_upper\_of\_rowSum, fluctuation\_witness\_quad\_identity, subdiag\_explicit\_eps & Valid for all $\mu \in (0, 1]$ \\
+    Theorem~\ref{thm:superdiag-sup} & superdiag\_perron\_diff\_identity & Exact finite-$\varepsilon$ row-difference identity \\
+    Theorem~\ref{thm:mixed-gap} & mixed\_counterexample\_psd\_decomp, mixed\_amgm\_bound, mixed\_strict\_separation\_rational & Exact $S+P$ identity + rational separation \\
+    Theorem~\ref{thm:attainment} & hopf\_dobrushin\_equality\_forces\_balance, attainment\_gamma\_eq\_one & Exact rigidity $t=0$ and $\gamma = 1$ \\
+    Theorem~\ref{thm:fusion-id} & antipodal\_ising\_exponents & All $L \in \N$, $\pm L$ exponents \\
+    Proposition~\ref{prop:exchangeable} & exchangeable\_const\_eigen, exchangeable\_fluct\_eigen, exchangeable\_ratio\_strict\_anti & Exact spectrum + strict monotonicity \\
+    Theorem~\ref{thm:domain-wall} & domain\_wall\_factorization & Exact $(1-a^2)(1-b^2)$ factorization \\
+    \bottomrule
+  \end{tabularx}
+  \caption{Correspondence between paper results and machine-checked Lean~4.36.0 theorems in \texttt{lean/CongruenceRigidity.lean}. All $30$ audited declarations in \texttt{lean/AuditAxioms.lean} compile under \texttt{lean -DwarningAsError=true} with zero \texttt{sorry}, zero \texttt{native\_decide}, and zero custom axioms.}
+  \label{tab:lean-map}
+\end{table}
+
+\paragraph{Scope of formalization.}
+Table~\ref{tab:lean-map} maps every paper theorem to its machine-checked Lean~4.36.0 counterpart. The module compiles cleanly under \texttt{lean -DwarningAsError=true} with zero errors, zero warnings, zero \texttt{sorry}, zero \texttt{native\_decide}, and zero custom axioms; \texttt{AuditAxioms.lean} verifies that all $30$ declarations depend exclusively on Lean~4 standard kernel axioms ($29$ on \texttt{[propext, Classical.choice, Quot.sound]} and \texttt{antipodal\_\allowbreak ising\_\allowbreak exponents} on \texttt{[propext, Quot.sound]}). What remains at the paper level (not duplicated inside the zero-Mathlib kernel) are the classical finite-dimensional existence theorems over $\R$: Perron--Frobenius existence of $(\rho, \Omega)$ for positive matrices, the real symmetric spectral theorem / Weyl monotonicity / Cauchy interlacing, and the transcendental identity $\tanh(\frac{1}{4}\log(1/\phi)) = (1-\sqrt{\phi})/(1+\sqrt{\phi})$ (the latter being verified symbolically in \texttt{python/\allowbreak verify\_zero\_float.py}). The Python verifier is AST-audited by \texttt{tests/\allowbreak test\_verification.py} to contain zero floating-point literals, zero \texttt{float()} casts, and zero NumPy/SciPy imports, and passes \texttt{pytest -W error} cleanly.
+
+\section{Relation to Prior Work and Open Problems}
+\label{sec:prior}
+
+\paragraph{Classical foundations.}
+Theorem~\ref{thm:definiteness} is the definite case of Sylvester's law of inertia \cite{Sylvester1852,HornJohnson2013}. Ostrowski's quantitative inertia law \cite{Ostrowski1959,Ostrowski1960} yields, for positive diagonal $D$, the bound $r(D M D) \le \kappa(D^2)\, r(M)$ with $\kappa(D^2) = \max_i d_i^2 / \min_i d_i^2$, which diverges precisely in the concentrating regime of interest; Theorems~\ref{thm:subdiag-sup} and \ref{thm:superdiag-sup} replace this diverging estimate by exact finite suprema independent of $\kappa(D^2)$. The classical Birkhoff--Hopf contraction theorem \cite{Birkhoff1957,Hopf1963,Bushell1973,EvesonNussbaum1995,Seneta2006} and its eigenvector-sharpened variants \cite{BauerDeutschStoer1969} establish the upper bound of Theorem~\ref{thm:hopf-dobrushin}; our contribution is the self-contained algebraic Dobrushin proof via Lemma~\ref{lem:hopf-master} together with the matching limit-free orbit lower bounds (Theorems~\ref{thm:subdiag-sup} and \ref{thm:superdiag-sup}), the mixed-regime strict-gap counterexample (Theorem~\ref{thm:mixed-gap}), and the exact attainment classification (Theorem~\ref{thm:attainment}). In the matrix-scaling literature \cite{VanDerSluis1969,Idel2016}, diagonal scalings $D_1 A D_2$ are chosen to achieve doubly stochastic or equilibrated normal forms rather than to extremize $r(DMD)$ over a congruence orbit. Finally, for the Ising strip $D_\gamma K_\beta^{(L)} D_\gamma$ with nearest-neighbour ferromagnetic weights, the transfer spectrum is classically solvable via Onsager--Kaufman spinor analysis \cite{Onsager1944,Kaufman1949}, where $\tanh(\beta L)$ is the zero-temperature transverse limit; Theorems~\ref{thm:no-uniform} and \ref{thm:domain-wall} connect that limit to the exact congruence-orbit supremum, the no-go obstruction for congruence-invariant gap bounds (Corollary~\ref{cor:nogo}), and the exact open-versus-periodic domain-wall deficit constants.
+
+\paragraph{Open problems.}
+Three concrete mathematical questions remain open:
+\begin{enumerate}[nosep,leftmargin=1.8em]
+  \item \emph{Exact supremum in the general mixed regime:} Theorem~\ref{thm:mixed-gap} shows that when $\min_{i\neq j}\widetilde{M}_{ij} < 1 < \max_{i\neq j}\widetilde{M}_{ij}$, the orbit supremum $\sup_{D>0} r(DMD)$ can lie strictly between the pairwise maximum and the Birkhoff bound $\tanh(\Delta(M)/4)$. Characterizing $\sup_{D>0} r(DMD)$ in closed or variational form for arbitrary symmetric $M \in \R_{>0}^{n\times n}$ remains open.
+  \item \emph{Non-diagonal positive congruences:} For general congruences $M \mapsto P M P^\top$ with $P$ entrywise nonnegative and invertible (not necessarily diagonal), cross-ratios are no longer invariant and $\Delta(P M P^\top)$ can strictly decrease; determining the exact orbit supremum over general cone-preserving congruences is open.
+  \item \emph{Infinite-dimensional positive kernels:} Extending the attainment classification (Theorem~\ref{thm:attainment}) and the pure-regime orbit suprema to compact positive integral operators on $L^2(\Omega, \nu)$ under positive multiplication weights $f \mapsto \sqrt{w}\, K\, \sqrt{w}$ is open.
+\end{enumerate}
+
+\section*{Data and Code Availability}
+The standalone Lean~4.36.0 formalization, axiom-audit script, AST-audited zero-float SymPy verifier, pytest suite, and figure scripts are publicly archived under the MIT license at \url{https://github.com/lluiseriksson/congruence-rigidity-fusion-bound-v2} (tag \texttt{v1.0.0}). The canonical archival record is \url{https://airr.science/papers/ARR-2026-7S1XA3PZEB9QM8FQ/}.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}
